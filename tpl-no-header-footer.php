@@ -4,9 +4,9 @@
  * Template Post Type: page, post
  *
  * The file name matches bb-theme's so pages using it keep it after a switch.
- * Beaver_Light_Chrome::show_header_footer() reads the template and drops both slots.
+ * Beaver_Canvas_Chrome::show_header_footer() reads the template and drops both slots.
  *
- * @package Beaver_Light
+ * @package Beaver_Canvas
  */
 
 defined( 'ABSPATH' ) || exit;

@@ -6,7 +6,7 @@
  * DesignSystemPostType::get_default(), the site-wide loading filter and the
  * .fl-ds-page scope class its typography floor targets.
  *
- * @package Beaver_Light
+ * @package Beaver_Canvas
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Design system hookup.
  */
-final class Beaver_Light_Design_System {
+final class Beaver_Canvas_Design_System {
 
 	/**
 	 * The design system plugin's post type class.
@@ -60,7 +60,7 @@ final class Beaver_Light_Design_System {
 	/**
 	 * Turn site-wide loading on when a default exists, so blog, archive and 404 pages get its tokens.
 	 *
-	 * This reverses bb-platform's opt-in default for BLT sites, as agreed with
+	 * This reverses bb-platform's opt-in default for Beaver Builder Canvas sites, as agreed with
 	 * that team; a later-priority filter still overrides it.
 	 *
 	 * @since 0.1.0

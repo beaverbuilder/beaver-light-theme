@@ -2,15 +2,15 @@
 /**
  * The archive loop item.
  *
- * @package Beaver_Light
+ * @package Beaver_Canvas
  */
 
 /**
  * A sticky post on the blog home carries a label for screen readers.
  */
-class Test_Loop_Item extends Beaver_Light_Test_Case {
+class Test_Loop_Item extends Beaver_Canvas_Test_Case {
 
-	const LABEL = '#<h2 class="blt-loop-item__title">\\s*<span class="screen-reader-text">Featured:</span>#';
+	const LABEL = '#<h2 class="fl-canvas-loop-item__title">\\s*<span class="screen-reader-text">Featured:</span>#';
 
 	/**
 	 * Render the loop item for one post from the main query.
@@ -28,7 +28,7 @@ class Test_Loop_Item extends Beaver_Light_Test_Case {
 			}
 			ob_start();
 			try {
-				require BEAVER_LIGHT_DIR . '/parts/loop-item.php';
+				require BEAVER_CANVAS_DIR . '/parts/loop-item.php';
 			} finally {
 				$output = ob_get_clean();
 			}

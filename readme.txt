@@ -1,4 +1,4 @@
-=== Beaver Light ===
+=== Beaver Builder Canvas ===
 Contributors: beaverbuilder
 Requires at least: 6.6
 Tested up to: 6.9
@@ -11,7 +11,7 @@ A lightweight theme built for Beaver Builder. Finished out of the box, then out 
 
 == Description ==
 
-Beaver Light (BLT) keeps a new site from looking broken before you style it: a plain, readable blog, single posts, search, archives, a 404 page and comments in system fonts on white, with no plugins required.
+Beaver Builder Canvas keeps a new site from looking broken before you style it: a plain, readable blog, single posts, search, archives, a 404 page and comments in system fonts on white, with no plugins required.
 
 Style the site with Beaver Builder Global Styles or a Beaver Builder AI design system, and your fonts, colors and widths flow into the blog, archives and the built-in header and footer, one value at a time. On these theme surfaces a design system wins wherever it supplies a value, including colors the theme works out from its palette, then Global Styles, then the theme default. Global Styles still style your Beaver Builder content either way.
 
@@ -26,7 +26,7 @@ Working with an AI agent? `AGENTS.md` in the theme folder maps the theme's CSS v
 
 = How do I customize it without code? =
 
-Use Beaver Builder Global Styles or a Beaver Builder AI design system. Without Beaver Builder, set the theme's CSS variables (for example `--blt-primary`) on `:root` in Appearance → Customize → Additional CSS.
+Use Beaver Builder Global Styles or a Beaver Builder AI design system. Without Beaver Builder, set the theme's CSS variables (for example `--fl-canvas-primary`) on `:root` in Appearance → Customize → Additional CSS.
 
 = Why do the header and footer change on a page with its own design system? =
 
@@ -34,11 +34,9 @@ Beaver Builder loads one design system per page, so the theme's header and foote
 
 = Can I remove the header and footer? =
 
-Use the No Header/Footer page template, or `add_filter( 'beaver_light_header_footer', '__return_false' );` site-wide.
+Use the No Header/Footer page template, or `add_filter( 'beaver_canvas_header_footer', '__return_false' );` site-wide.
 
 == Copyright ==
 
-Beaver Light, (C) 2026 The Beaver Builder Team. GPLv2 or later.
-
-The BLT mascot (assets/images) is by Robby McCullough. Its license must be confirmed as GPL-compatible before a WordPress.org release.
+Beaver Builder Canvas, (C) 2026 The Beaver Builder Team. GPLv2 or later.
 

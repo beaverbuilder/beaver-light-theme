@@ -2,7 +2,7 @@
 /**
  * The No Header/Footer page template, part of the theme's public surface (CONTRIBUTING.md).
  *
- * @package Beaver_Light
+ * @package Beaver_Canvas
  */
 
 /**
@@ -21,9 +21,9 @@ class Test_No_Header_Footer_Template extends WP_UnitTestCase {
 	 * Point the stylesheet directory at a temporary child theme with its own singular.php.
 	 */
 	private function use_child_singular() {
-		$this->child_dir = get_temp_dir() . 'blt-child-' . wp_generate_password( 8, false );
+		$this->child_dir = get_temp_dir() . 'fl-canvas-child-' . wp_generate_password( 8, false );
 		wp_mkdir_p( $this->child_dir );
-		file_put_contents( $this->child_dir . '/singular.php', "<?php echo 'blt-child-singular';" );
+		file_put_contents( $this->child_dir . '/singular.php', "<?php echo 'fl-canvas-child-singular';" );
 
 		$child_dir = $this->child_dir;
 		add_filter(
@@ -43,7 +43,7 @@ class Test_No_Header_Footer_Template extends WP_UnitTestCase {
 	private function render_template() {
 		ob_start();
 		try {
-			require BEAVER_LIGHT_DIR . '/tpl-no-header-footer.php';
+			require BEAVER_CANVAS_DIR . '/tpl-no-header-footer.php';
 		} finally {
 			$output = ob_get_clean();
 		}
@@ -70,16 +70,16 @@ class Test_No_Header_Footer_Template extends WP_UnitTestCase {
 	public function test_loads_child_theme_singular() {
 		$this->use_child_singular();
 
-		$this->assertSame( 'blt-child-singular', $this->render_template() );
+		$this->assertSame( 'fl-canvas-child-singular', $this->render_template() );
 	}
 
 	/**
 	 * Without a child theme, this theme's singular.php renders the post.
 	 */
 	public function test_loads_theme_singular_without_child() {
-		$post_id = self::factory()->post->create( array( 'post_content' => 'blt-parent-content' ) );
+		$post_id = self::factory()->post->create( array( 'post_content' => 'fl-canvas-parent-content' ) );
 		$this->go_to( get_permalink( $post_id ) );
 
-		$this->assertStringContainsString( 'blt-parent-content', $this->render_template() );
+		$this->assertStringContainsString( 'fl-canvas-parent-content', $this->render_template() );
 	}
 }

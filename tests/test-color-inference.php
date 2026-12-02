@@ -1,18 +1,18 @@
 <?php
 /**
- * Hybrid color role matching: Beaver_Light_Color_Inference and Beaver_Light_Color_Rules.
+ * Hybrid color role matching: Beaver_Canvas_Color_Inference and Beaver_Canvas_Color_Rules.
  *
  * The fixtures are synthetic palettes shaped like the design kits (role names,
  * hue names, status colors, translucent tints) and like agent-written systems
  * with unfamiliar names, var() references and a dark ground.
  *
- * @package Beaver_Light
+ * @package Beaver_Canvas
  */
 
 /**
  * A role is matched by name, inferred with passing contrast, or left to fall through.
  */
-class Test_Color_Inference extends Beaver_Light_Test_Case {
+class Test_Color_Inference extends Beaver_Canvas_Test_Case {
 
 	/**
 	 * Every fixture palette.
@@ -38,21 +38,21 @@ class Test_Color_Inference extends Beaver_Light_Test_Case {
 	 */
 	public function test_committed_roles_pass_their_checks( string $fixture ) {
 		$tokens   = self::fixture( $fixture );
-		$colors   = Beaver_Light_Design_Tokens::colors( $tokens );
-		$seeds    = Beaver_Light_Color_Inference::seeds( array_keys( $colors ) );
-		$result   = Beaver_Light_Color_Inference::evaluate( $tokens );
+		$colors   = Beaver_Canvas_Design_Tokens::colors( $tokens );
+		$seeds    = Beaver_Canvas_Color_Inference::seeds( array_keys( $colors ) );
+		$result   = Beaver_Canvas_Color_Inference::evaluate( $tokens );
 		$inferred = $result['roles'];
 		$roles    = $seeds + $inferred;
 		$ratio    = static function ( string $a, string $b ) use ( $roles, $colors ): float {
-			return Beaver_Light_Color::contrast( $colors[ $roles[ $a ] ], $colors[ $roles[ $b ] ] );
+			return Beaver_Canvas_Color::contrast( $colors[ $roles[ $a ] ], $colors[ $roles[ $b ] ] );
 		};
 
 		$this->assertSame( array(), array_intersect_key( $inferred, $seeds ) );
 
-		$kept = array_values( array_diff( array_intersect( Beaver_Light_Styles::roles()['muted'][0], array_keys( $colors ) ), $result['rejected'] ) );
+		$kept = array_values( array_diff( array_intersect( Beaver_Canvas_Styles::roles()['muted'][0], array_keys( $colors ) ), $result['rejected'] ) );
 
 		if ( isset( $kept[0], $colors[ $kept[0] ], $roles['surface'], $colors[ $roles['surface'] ] ) ) {
-			$this->assertGreaterThanOrEqual( 4.5, Beaver_Light_Color::contrast( $colors[ $kept[0] ], $colors[ $roles['surface'] ] ) );
+			$this->assertGreaterThanOrEqual( 4.5, Beaver_Canvas_Color::contrast( $colors[ $kept[0] ], $colors[ $roles['surface'] ] ) );
 		}
 
 		if ( array() === $inferred ) {
@@ -164,14 +164,14 @@ class Test_Color_Inference extends Beaver_Light_Test_Case {
 	 * @param array  $expected Role => token name.
 	 */
 	public function test_pinned_results( string $fixture, array $expected ) {
-		$this->assertSame( $expected, Beaver_Light_Color_Inference::infer( self::fixture( $fixture ) ) );
+		$this->assertSame( $expected, Beaver_Canvas_Color_Inference::infer( self::fixture( $fixture ) ) );
 	}
 
 	/**
 	 * Seeds take the first listed name present, for color roles only.
 	 */
 	public function test_seeds_follow_listed_order() {
-		$seeds = Beaver_Light_Color_Inference::seeds( array( 'color-ink', 'color-heading', 'color-accent' ) );
+		$seeds = Beaver_Canvas_Color_Inference::seeds( array( 'color-ink', 'color-heading', 'color-accent' ) );
 
 		$this->assertSame(
 			array(
@@ -194,14 +194,14 @@ class Test_Color_Inference extends Beaver_Light_Test_Case {
 		);
 
 		// The darkest color fails on the seeded dark surface, so nothing is inferred.
-		$this->assertSame( array(), Beaver_Light_Color_Inference::infer( $tokens ) );
+		$this->assertSame( array(), Beaver_Canvas_Color_Inference::infer( $tokens ) );
 	}
 
 	/**
 	 * A role whose check fails is absent while the rest commit.
 	 */
 	public function test_failed_role_is_absent() {
-		$roles = Beaver_Light_Color_Inference::infer(
+		$roles = Beaver_Canvas_Color_Inference::infer(
 			array(
 				'--ds-color-paper' => '#ffffff',
 				'--ds-color-ink'   => '#111111',
@@ -220,14 +220,14 @@ class Test_Color_Inference extends Beaver_Light_Test_Case {
 	public function test_unmeasurable_seed_stops_inference() {
 		$tokens = self::fixture( 'agent-plain' ) + array( '--ds-color-surface' => 'oklch(98% 0 0)' );
 
-		$this->assertSame( array(), Beaver_Light_Color_Inference::infer( $tokens ) );
+		$this->assertSame( array(), Beaver_Canvas_Color_Inference::infer( $tokens ) );
 	}
 
 	/**
 	 * A gray primary gets no hover shade, even when a color shares its nominal hue.
 	 */
 	public function test_gray_primary_gets_no_hover() {
-		$roles = Beaver_Light_Color_Inference::infer(
+		$roles = Beaver_Canvas_Color_Inference::infer(
 			array(
 				'--ds-color-paper'   => '#ffffff',
 				'--ds-color-ink'     => '#111111',
@@ -244,7 +244,7 @@ class Test_Color_Inference extends Beaver_Light_Test_Case {
 	 * Link-hover never commits without a link, so a link cannot change color only on hover.
 	 */
 	public function test_link_hover_needs_link() {
-		$roles = Beaver_Light_Color_Inference::infer(
+		$roles = Beaver_Canvas_Color_Inference::infer(
 			array(
 				'--ds-color-surface' => '#ede6d6',
 				'--ds-color-white'   => '#ffffff',
@@ -264,7 +264,7 @@ class Test_Color_Inference extends Beaver_Light_Test_Case {
 	 * A seeded on-primary that is unreadable on every fill keeps primary open.
 	 */
 	public function test_seeded_on_primary_must_be_readable() {
-		$roles = Beaver_Light_Color_Inference::infer( self::fixture( 'agent-plain' ) + array( '--ds-color-on-primary' => '#0b6e4f' ) );
+		$roles = Beaver_Canvas_Color_Inference::infer( self::fixture( 'agent-plain' ) + array( '--ds-color-on-primary' => '#0b6e4f' ) );
 
 		$this->assertArrayNotHasKey( 'primary', $roles );
 		$this->assertArrayNotHasKey( 'primary-hover', $roles );

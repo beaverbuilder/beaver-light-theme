@@ -1,6 +1,6 @@
-# Beaver Light: guide for agents
+# Beaver Builder Canvas: guide for agents
 
-Beaver Light is a lightweight classic theme built for Beaver Builder. It has no settings screens. This file is the map for an agent helping someone style or extend it.
+Beaver Builder Canvas is a lightweight classic theme built for Beaver Builder. It has no settings screens. This file is the map for an agent helping someone style or extend it.
 
 ## Styling: which tool to use
 
@@ -18,10 +18,10 @@ On a site without Beaver Builder, restyle the theme with CSS in Appearance → C
 
 ```css
 :root {
-	--blt-primary: #2d6a4f;
-	--blt-link: #2d6a4f;
-	--blt-font-heading: Georgia, serif;
-	--blt-surface: #ffffff;
+	--fl-canvas-primary: #2d6a4f;
+	--fl-canvas-link: #2d6a4f;
+	--fl-canvas-font-heading: Georgia, serif;
+	--fl-canvas-surface: #ffffff;
 }
 ```
 
@@ -29,7 +29,7 @@ All theme CSS sits in cascade layers, so Additional CSS and any other unlayered 
 
 **Fonts.** The theme loads no remote fonts. Use system stacks (for example `Georgia, serif` or `system-ui, sans-serif`), or a family the user has installed under Appearance → Fonts (the WordPress Font Library), named exactly as installed with a fallback: `"Inter", system-ui, sans-serif`.
 
-**Contrast.** Keep `--blt-text` on `--blt-surface` and `--blt-on-primary` on `--blt-primary` at a 4.5:1 contrast ratio or better.
+**Contrast.** Keep `--fl-canvas-text` on `--fl-canvas-surface` and `--fl-canvas-on-primary` on `--fl-canvas-primary` at a 4.5:1 contrast ratio or better.
 
 ## Layout facts
 
@@ -42,13 +42,13 @@ All theme CSS sits in cascade layers, so Additional CSS and any other unlayered 
 
 When the user wants more than CSS, build a child theme on the user's computer and have them upload it under Appearance → Themes → Add New → Upload Theme. Never write files to the site.
 
-Minimal child theme, two files in a folder such as `blt-child/`:
+Minimal child theme, two files in a folder such as `canvas-child/`:
 
 `style.css`
 ```css
 /*
-Theme Name: BLT Child
-Template: beaver-light
+Theme Name: Canvas Child
+Template: beaver-builder-canvas
 */
 ```
 
@@ -56,7 +56,7 @@ Template: beaver-light
 ```php
 <?php
 add_action( 'wp_enqueue_scripts', function () {
-	wp_enqueue_style( 'blt-child', get_stylesheet_uri(), array( 'blt-theme' ), '1.0' );
+	wp_enqueue_style( 'canvas-child', get_stylesheet_uri(), array( 'fl-canvas-theme' ), '1.0' );
 } );
 ```
 
@@ -66,30 +66,30 @@ Child theme CSS should target the theme's classes and custom properties. All the
 
 ### Custom properties
 
-`--blt-surface`, `--blt-text`, `--blt-heading`, `--blt-muted`, `--blt-line`, `--blt-primary`, `--blt-primary-hover`, `--blt-on-primary`, `--blt-link`, `--blt-link-hover`, `--blt-font-body`, `--blt-font-heading`, `--blt-font-size`, `--blt-heading-weight`, `--blt-radius`, `--blt-site-width`, `--blt-gutter`.
+`--fl-canvas-surface`, `--fl-canvas-text`, `--fl-canvas-heading`, `--fl-canvas-muted`, `--fl-canvas-line`, `--fl-canvas-primary`, `--fl-canvas-primary-hover`, `--fl-canvas-on-primary`, `--fl-canvas-link`, `--fl-canvas-link-hover`, `--fl-canvas-font-body`, `--fl-canvas-font-heading`, `--fl-canvas-font-size`, `--fl-canvas-heading-weight`, `--fl-canvas-radius`, `--fl-canvas-site-width`, `--fl-canvas-gutter`.
 
 ### Main classes
 
-`.blt-header`, `.blt-nav`, `.blt-footer`, `.blt-container`, `.blt-container--narrow`, `.blt-archive`, `.blt-loop-item`, `.blt-entry`, `.blt-prose` (native post and page content), `.blt-comments`, `.blt-404`. Body classes: `.blt-builder-page`, `.blt-no-header-footer`.
+`.fl-canvas-header`, `.fl-canvas-nav`, `.fl-canvas-footer`, `.fl-canvas-container`, `.fl-canvas-container--narrow`, `.fl-canvas-archive`, `.fl-canvas-loop-item`, `.fl-canvas-entry`, `.fl-canvas-prose` (native post and page content), `.fl-canvas-comments`, `.fl-canvas-404`. Body classes: `.fl-canvas-builder-page`, `.fl-canvas-no-header-footer`.
 
 ### Filters
 
-- `beaver_light_header_footer` (bool): output the header and footer slots. False on the No Header/Footer template.
-- `beaver_light_footer_copyright` (string): the footer line, default "© {year} {site name}".
+- `beaver_canvas_header_footer` (bool): output the header and footer slots. False on the No Header/Footer template.
+- `beaver_canvas_footer_copyright` (string): the footer line, default "© {year} {site name}".
 
 ### Action hooks
 
 Content can be added at these positions with `add_action()`, or as Beaver Themer Parts:
 
-- Page: `beaver_light_page_open`, `beaver_light_page_close`
-- Header: `beaver_light_header_before`, `beaver_light_header_after`
-- Content: `beaver_light_content_before`, `beaver_light_content_open`, `beaver_light_content_close`, `beaver_light_content_after`
-- Loop: `beaver_light_loop_before`, `beaver_light_loop_after`
-- Entry: `beaver_light_entry_before`, `beaver_light_entry_meta_open`, `beaver_light_entry_meta_close`, `beaver_light_entry_content_before`, `beaver_light_entry_content_after`, `beaver_light_entry_footer_open`, `beaver_light_entry_footer_close`, `beaver_light_entry_after`
-- Footer: `beaver_light_footer_before`, `beaver_light_footer_open`, `beaver_light_footer_close`, `beaver_light_footer_after`
-- Comments: `beaver_light_comments_open`, `beaver_light_comments_close`
+- Page: `beaver_canvas_page_open`, `beaver_canvas_page_close`
+- Header: `beaver_canvas_header_before`, `beaver_canvas_header_after`
+- Content: `beaver_canvas_content_before`, `beaver_canvas_content_open`, `beaver_canvas_content_close`, `beaver_canvas_content_after`
+- Loop: `beaver_canvas_loop_before`, `beaver_canvas_loop_after`
+- Entry: `beaver_canvas_entry_before`, `beaver_canvas_entry_meta_open`, `beaver_canvas_entry_meta_close`, `beaver_canvas_entry_content_before`, `beaver_canvas_entry_content_after`, `beaver_canvas_entry_footer_open`, `beaver_canvas_entry_footer_close`, `beaver_canvas_entry_after`
+- Footer: `beaver_canvas_footer_before`, `beaver_canvas_footer_open`, `beaver_canvas_footer_close`, `beaver_canvas_footer_after`
+- Comments: `beaver_canvas_comments_open`, `beaver_canvas_comments_close`
 
-The classic Beaver Builder Theme hook names (`fl_before_header`, `fl_after_content` and so on) also fire at the matching positions, for sites switching from that theme. Prefer the `beaver_light_` names for new work.
+The classic Beaver Builder Theme hook names (`fl_before_header`, `fl_after_content` and so on) also fire at the matching positions, for sites switching from that theme. Prefer the `beaver_canvas_` names for new work.
 
 ## Beaver Themer
 
