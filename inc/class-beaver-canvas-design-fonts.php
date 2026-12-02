@@ -6,7 +6,7 @@
  * a post, and the Style Book has none, so there --ds-font-* is undefined and the
  * bridge would fall through to the theme default.
  *
- * @package Beaver_Light
+ * @package Beaver_Canvas
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Design system font families and the theme.json feed for the Style Book.
  */
-final class Beaver_Light_Design_Fonts {
+final class Beaver_Canvas_Design_Fonts {
 
 	/**
 	 * A trimmed font family list: comma-separated names, each bare or wholly quoted, so a stored value cannot break out of a declaration; possessive, so a long value cannot backtrack.
@@ -22,7 +22,7 @@ final class Beaver_Light_Design_Fonts {
 	const FAMILY = '/^(?:"[\w .-]++"\s*+|\'[\w .-]++\'\s*+|[\w .-]++)(?:,\s*+(?:"[\w .-]++"\s*+|\'[\w .-]++\'\s*+|[\w .-]++))*+$/uD';
 
 	/**
-	 * The font roles this resolves (see Beaver_Light_Styles::roles()).
+	 * The font roles this resolves (see Beaver_Canvas_Styles::roles()).
 	 */
 	const ROLES = array( 'font-body', 'font-heading' );
 
@@ -55,14 +55,14 @@ final class Beaver_Light_Design_Fonts {
 		}
 
 		self::$values = array();
-		$post         = Beaver_Light_Design_System::default_post();
+		$post         = Beaver_Canvas_Design_System::default_post();
 
 		if ( null === $post ) {
 			return self::$values;
 		}
 
-		$tokens = Beaver_Light_Design_Tokens::tokens( $post );
-		$roles  = Beaver_Light_Styles::roles();
+		$tokens = Beaver_Canvas_Design_Tokens::tokens( $post );
+		$roles  = Beaver_Canvas_Styles::roles();
 
 		foreach ( self::ROLES as $role ) {
 			$family = self::resolve_family( $roles[ $role ][0], $tokens );
@@ -85,7 +85,7 @@ final class Beaver_Light_Design_Fonts {
 	 */
 	private static function resolve_family( array $names, array $tokens ): ?string {
 		foreach ( $names as $name ) {
-			$value = Beaver_Light_Design_Tokens::value( '--ds-' . $name, $tokens );
+			$value = Beaver_Canvas_Design_Tokens::value( '--ds-' . $name, $tokens );
 
 			if ( null === $value ) {
 				continue;
@@ -114,7 +114,7 @@ final class Beaver_Light_Design_Fonts {
 			return $theme_json;
 		}
 
-		$fallbacks = Beaver_Light_Styles::fallbacks( true );
+		$fallbacks = Beaver_Canvas_Styles::fallbacks( true );
 
 		return $theme_json->update_with(
 			array(

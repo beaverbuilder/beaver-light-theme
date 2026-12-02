@@ -1,20 +1,20 @@
 /**
- * Beaver Light: base, layout and native content.
+ * Beaver Builder Canvas: base, layout and native content.
  *
- * Every value is a --blt-* property resolved by PHP
- * (Beaver_Light_Styles::bridge_css).
+ * Every value is a --fl-canvas-* property resolved by PHP
+ * (Beaver_Canvas_Styles::bridge_css).
  * Everything sits in cascade layers, so any unlayered CSS (Beaver Builder,
  * Global Styles, a design system, a child theme, Additional CSS) wins without
  * a specificity fight.
  *
  * Rule of thumb: the theme styles what the theme renders. Headings, links and
- * buttons are styled only on theme surfaces (.blt-prose, archives, chrome),
+ * buttons are styled only on theme surfaces (.fl-canvas-prose, archives, chrome),
  * never inside .fl-builder-content. Text fields are the one exception.
  */
 
-@layer blt-reset, blt-base, blt-layout, blt-prose, blt-components;
+@layer fl-canvas-reset, fl-canvas-base, fl-canvas-layout, fl-canvas-prose, fl-canvas-components;
 
-@layer blt-reset {
+@layer fl-canvas-reset {
 	*, *::before, *::after { box-sizing: border-box; }
 	html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 	body { margin: 0; }
@@ -22,235 +22,235 @@
 	input, button, textarea, select { font: inherit; }
 }
 
-@layer blt-base {
+@layer fl-canvas-base {
 	body {
-		background: var(--blt-surface);
-		color: var(--blt-text);
-		font-family: var(--blt-font-body);
-		font-size: var(--blt-font-size);
+		background: var(--fl-canvas-surface);
+		color: var(--fl-canvas-text);
+		font-family: var(--fl-canvas-font-body);
+		font-size: var(--fl-canvas-font-size);
 		line-height: 1.65;
 		-webkit-font-smoothing: antialiased;
 	}
 
-	:focus-visible { outline: 2px solid var(--blt-primary); outline-offset: 2px; }
+	:focus-visible { outline: 2px solid var(--fl-canvas-primary); outline-offset: 2px; }
 
 	.screen-reader-text {
 		border: 0; clip-path: inset(50%); height: 1px; margin: -1px;
 		overflow: hidden; padding: 0; position: absolute; width: 1px; word-wrap: normal !important;
 	}
 
-	.blt-skip-link:focus {
-		background: var(--blt-surface); clip-path: none; color: var(--blt-text);
+	.fl-canvas-skip-link:focus {
+		background: var(--fl-canvas-surface); clip-path: none; color: var(--fl-canvas-text);
 		height: auto; left: 1rem; padding: 0.75rem 1rem; top: 1rem; width: auto; z-index: 100000;
 	}
 }
 
-@layer blt-layout {
-	.blt-page { display: flex; flex-direction: column; min-height: 100vh; }
-	.blt-content { flex: 1 0 auto; }
+@layer fl-canvas-layout {
+	.fl-canvas-page { display: flex; flex-direction: column; min-height: 100vh; }
+	.fl-canvas-content { flex: 1 0 auto; }
 
 	/* The site column: the builder's row width, inset like text inside a row. */
-	.blt-container {
+	.fl-canvas-container {
 		margin-inline: auto;
-		max-width: var(--blt-site-width);
-		padding-inline: var(--blt-gutter);
+		max-width: var(--fl-canvas-site-width);
+		padding-inline: var(--fl-canvas-gutter);
 		width: 100%;
 	}
 
-	.blt-container--narrow { max-width: calc(46rem + 2 * var(--blt-gutter)); }
+	.fl-canvas-container--narrow { max-width: calc(46rem + 2 * var(--fl-canvas-gutter)); }
 
-	.blt-archive, .blt-entry, .blt-404 { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
-	.blt-entry + .blt-comments { padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+	.fl-canvas-archive, .fl-canvas-entry, .fl-canvas-404 { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+	.fl-canvas-entry + .fl-canvas-comments { padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
 }
 
-@layer blt-prose {
+@layer fl-canvas-prose {
 	/* Long words and URLs wrap inside the column; anywhere, unlike break-word, also lets a grid or flex track shrink below the word. */
-	:where(.blt-prose, .blt-archive, .blt-entry, .blt-404, .blt-comments) { overflow-wrap: anywhere; }
+	:where(.fl-canvas-prose, .fl-canvas-archive, .fl-canvas-entry, .fl-canvas-404, .fl-canvas-comments) { overflow-wrap: anywhere; }
 	/* The property inherits, so it stops at builder layouts placed in theme hooks and at buttons, which keep their width. */
-	:where(.blt-prose, .blt-archive, .blt-entry, .blt-404, .blt-comments) :where(.fl-builder-content, button) { overflow-wrap: normal; }
+	:where(.fl-canvas-prose, .fl-canvas-archive, .fl-canvas-entry, .fl-canvas-404, .fl-canvas-comments) :where(.fl-builder-content, button) { overflow-wrap: normal; }
 
-	:where(.blt-prose, .blt-archive, .blt-entry, .blt-404, .blt-comments) :is(h1, h2, h3, h4, h5, h6) {
-		color: var(--blt-heading);
-		font-family: var(--blt-font-heading);
-		font-weight: var(--blt-heading-weight);
+	:where(.fl-canvas-prose, .fl-canvas-archive, .fl-canvas-entry, .fl-canvas-404, .fl-canvas-comments) :is(h1, h2, h3, h4, h5, h6) {
+		color: var(--fl-canvas-heading);
+		font-family: var(--fl-canvas-font-heading);
+		font-weight: var(--fl-canvas-heading-weight);
 		letter-spacing: -0.01em;
 		line-height: 1.2;
 		margin: 1.6em 0 0.5em;
 	}
 
 	/* Builder modules set no text-wrap of their own, so the balance stops at builder layouts placed in theme hooks. */
-	:where(.blt-prose, .blt-archive, .blt-entry, .blt-404, .blt-comments) :is(h1, h2, h3, h4, h5, h6):not(.fl-builder-content *) { text-wrap: balance; }
+	:where(.fl-canvas-prose, .fl-canvas-archive, .fl-canvas-entry, .fl-canvas-404, .fl-canvas-comments) :is(h1, h2, h3, h4, h5, h6):not(.fl-builder-content *) { text-wrap: balance; }
 
-	.blt-entry__title, .blt-archive-title {
+	.fl-canvas-entry__title, .fl-canvas-archive-title {
 		font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
 		margin: 0 0 0.35em;
 	}
 
-	.blt-prose h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); }
-	.blt-prose h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); }
-	.blt-prose h3 { font-size: 1.375rem; }
-	.blt-prose h4 { font-size: 1.125rem; }
-	.blt-prose :is(h5, h6) { font-size: 1em; }
+	.fl-canvas-prose h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); }
+	.fl-canvas-prose h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); }
+	.fl-canvas-prose h3 { font-size: 1.375rem; }
+	.fl-canvas-prose h4 { font-size: 1.125rem; }
+	.fl-canvas-prose :is(h5, h6) { font-size: 1em; }
 
-	.blt-prose > :first-child { margin-top: 0; }
-	.blt-prose :is(p, ul, ol, blockquote, figure, pre, table) { margin: 0 0 1.25em; }
-	.blt-prose .wp-block-buttons { margin: 0 0 1.25em; }
+	.fl-canvas-prose > :first-child { margin-top: 0; }
+	.fl-canvas-prose :is(p, ul, ol, blockquote, figure, pre, table) { margin: 0 0 1.25em; }
+	.fl-canvas-prose .wp-block-buttons { margin: 0 0 1.25em; }
 
-	:where(.blt-prose, .blt-archive, .blt-entry, .blt-404, .blt-comments) a {
-		color: var(--blt-link);
+	:where(.fl-canvas-prose, .fl-canvas-archive, .fl-canvas-entry, .fl-canvas-404, .fl-canvas-comments) a {
+		color: var(--fl-canvas-link);
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.18em;
 	}
 
-	:where(.blt-prose, .blt-archive, .blt-entry, .blt-404, .blt-comments) a:hover { color: var(--blt-link-hover); }
+	:where(.fl-canvas-prose, .fl-canvas-archive, .fl-canvas-entry, .fl-canvas-404, .fl-canvas-comments) a:hover { color: var(--fl-canvas-link-hover); }
 
-	.blt-prose blockquote {
-		border-left: 3px solid var(--blt-primary);
+	.fl-canvas-prose blockquote {
+		border-left: 3px solid var(--fl-canvas-primary);
 		margin-inline: 0;
 		padding-left: 1.25em;
 	}
 
 	/* A pull quote's text is centered, so it drops the quote's side border. */
-	.blt-prose .wp-block-pullquote blockquote { border-left: 0; padding-left: 0; }
+	.fl-canvas-prose .wp-block-pullquote blockquote { border-left: 0; padding-left: 0; }
 
-	.blt-prose :is(code, pre) {
-		background: color-mix(in srgb, var(--blt-line) 45%, transparent);
-		border-radius: var(--blt-radius);
+	.fl-canvas-prose :is(code, pre) {
+		background: color-mix(in srgb, var(--fl-canvas-line) 45%, transparent);
+		border-radius: var(--fl-canvas-radius);
 		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 		font-size: 0.9em;
 	}
 
-	.blt-prose code { padding: 0.1em 0.35em; }
-	.blt-prose pre { overflow-x: auto; padding: 1em 1.25em; }
-	.blt-prose pre code { background: none; padding: 0; }
+	.fl-canvas-prose code { padding: 0.1em 0.35em; }
+	.fl-canvas-prose pre { overflow-x: auto; padding: 1em 1.25em; }
+	.fl-canvas-prose pre code { background: none; padding: 0; }
 	/* A rule starts a new section, so it clears any float before it; the Separator block renders as an hr. */
-	.blt-prose hr { border: 0; border-top: 1px solid var(--blt-line); clear: both; margin: 2.5em 0; }
-	.blt-prose table { border-collapse: collapse; width: 100%; }
+	.fl-canvas-prose hr { border: 0; border-top: 1px solid var(--fl-canvas-line); clear: both; margin: 2.5em 0; }
+	.fl-canvas-prose table { border-collapse: collapse; width: 100%; }
 	/* break-word, not anywhere, so a column never narrows below an ordinary word. */
-	.blt-prose :is(th, td) { border-bottom: 1px solid var(--blt-line); overflow-wrap: break-word; padding: 0.6em 0.8em; text-align: start; }
-	.blt-prose img { border-radius: var(--blt-radius); }
+	.fl-canvas-prose :is(th, td) { border-bottom: 1px solid var(--fl-canvas-line); overflow-wrap: break-word; padding: 0.6em 0.8em; text-align: start; }
+	.fl-canvas-prose img { border-radius: var(--fl-canvas-radius); }
 
 	/* Block editor alignments inside the reading measure: wide and full break out by width and offset, not margin, which core's unlayered :where(figure) margin would override. */
-	.blt-prose .alignwide {
-		inset-inline-start: calc(50% - min(50vw, var(--blt-site-width) / 2) + var(--blt-gutter));
+	.fl-canvas-prose .alignwide {
+		inset-inline-start: calc(50% - min(50vw, var(--fl-canvas-site-width) / 2) + var(--fl-canvas-gutter));
 		position: relative;
-		width: calc(min(100vw, var(--blt-site-width)) - 2 * var(--blt-gutter));
+		width: calc(min(100vw, var(--fl-canvas-site-width)) - 2 * var(--fl-canvas-gutter));
 	}
 
-	.blt-prose .alignfull { inset-inline-start: calc(50% - 50vw); position: relative; width: 100vw; }
+	.fl-canvas-prose .alignfull { inset-inline-start: calc(50% - 50vw); position: relative; width: 100vw; }
 	/* A constrained Group already sizes and places its wide and full children with core's unlayered layout margins and max-widths. */
-	.blt-prose .is-layout-constrained > :is(.alignwide, .alignfull) { inset-inline-start: auto; width: auto; }
-	.blt-prose .aligncenter { margin-inline: auto; }
+	.fl-canvas-prose .is-layout-constrained > :is(.alignwide, .alignfull) { inset-inline-start: auto; width: auto; }
+	.fl-canvas-prose .aligncenter { margin-inline: auto; }
 	/* Core's unlayered :where(figure) margin overrides that auto margin, so a centered Image block or captioned image centers by offset instead. */
-	.blt-prose figure:is(.wp-block-image, .wp-caption).aligncenter { inset-inline-start: 50%; margin-inline: 0; position: relative; translate: -50%; }
-	[dir="rtl"] .blt-prose figure:is(.wp-block-image, .wp-caption).aligncenter { translate: 50%; }
+	.fl-canvas-prose figure:is(.wp-block-image, .wp-caption).aligncenter { inset-inline-start: 50%; margin-inline: 0; position: relative; translate: -50%; }
+	[dir="rtl"] .fl-canvas-prose figure:is(.wp-block-image, .wp-caption).aligncenter { translate: 50%; }
 	/* Core's unlayered layout styles already center a flow or constrained container's centered child with important margins, and a flex or grid item has a slot, not the column, to center in. */
-	.blt-prose :is(.is-layout-flow, .is-layout-constrained, .is-layout-flex, .is-layout-grid) > figure:is(.wp-block-image, .wp-caption).aligncenter { inset-inline-start: auto; translate: none; }
+	.fl-canvas-prose :is(.is-layout-flow, .is-layout-constrained, .is-layout-flex, .is-layout-grid) > figure:is(.wp-block-image, .wp-caption).aligncenter { inset-inline-start: auto; translate: none; }
 
 	/* Floats and captions: a float caps at half the column for narrow screens, and a block clearfix contains floats yet lets the last margin collapse. */
-	.blt-prose::after { clear: both; content: ""; display: block; }
-	.blt-prose .wp-caption { max-width: 100%; }
-	.blt-prose .alignleft { float: left; margin: 0.3em 1.5em 1em 0; }
-	.blt-prose .alignright { float: right; margin: 0.3em 0 1em 1.5em; }
-	.blt-prose :is(img, .wp-caption, .wp-block-image):is(.alignleft, .alignright) { max-width: 50%; }
+	.fl-canvas-prose::after { clear: both; content: ""; display: block; }
+	.fl-canvas-prose .wp-caption { max-width: 100%; }
+	.fl-canvas-prose .alignleft { float: left; margin: 0.3em 1.5em 1em 0; }
+	.fl-canvas-prose .alignright { float: right; margin: 0.3em 0 1em 1.5em; }
+	.fl-canvas-prose :is(img, .wp-caption, .wp-block-image):is(.alignleft, .alignright) { max-width: 50%; }
 	/* Core's unlayered :where(figure) margin beats any layered margin, so a floated caption or Image block takes its gap as padding. */
-	.blt-prose :is(.wp-caption, .wp-block-image).alignleft { box-sizing: content-box; padding-right: 1.5em; }
-	.blt-prose :is(.wp-caption, .wp-block-image).alignright { box-sizing: content-box; padding-left: 1.5em; }
+	.fl-canvas-prose :is(.wp-caption, .wp-block-image).alignleft { box-sizing: content-box; padding-right: 1.5em; }
+	.fl-canvas-prose :is(.wp-caption, .wp-block-image).alignright { box-sizing: content-box; padding-left: 1.5em; }
 	/* Core sets an Image block's caption as a table-caption that spans the padding too, so it takes the same gap. */
-	.blt-prose .wp-block-image.alignleft > figcaption { padding-right: 1.5em; }
-	.blt-prose .wp-block-image.alignright > figcaption { padding-left: 1.5em; }
-	.blt-prose .wp-caption img { display: block; }
-	.blt-prose :is(.wp-caption-text, .gallery-caption) { color: var(--blt-muted); font-size: 0.875rem; margin-top: 0.5em; }
+	.fl-canvas-prose .wp-block-image.alignleft > figcaption { padding-right: 1.5em; }
+	.fl-canvas-prose .wp-block-image.alignright > figcaption { padding-left: 1.5em; }
+	.fl-canvas-prose .wp-caption img { display: block; }
+	.fl-canvas-prose :is(.wp-caption-text, .gallery-caption) { color: var(--fl-canvas-muted); font-size: 0.875rem; margin-top: 0.5em; }
 }
 
-@layer blt-components {
+@layer fl-canvas-components {
 	/* Buttons the theme renders: forms, search, comments. Block buttons keep core's own styles, which load unlayered and win. */
-	:where(.blt-prose, .blt-comments, .blt-404, .blt-no-results) :is(button, input[type="submit"]) {
-		background: var(--blt-primary);
+	:where(.fl-canvas-prose, .fl-canvas-comments, .fl-canvas-404, .fl-canvas-no-results) :is(button, input[type="submit"]) {
+		background: var(--fl-canvas-primary);
 		border: 0;
-		border-radius: var(--blt-radius);
-		color: var(--blt-on-primary);
+		border-radius: var(--fl-canvas-radius);
+		color: var(--fl-canvas-on-primary);
 		cursor: pointer;
 		font-weight: 600;
 		padding: 0.65em 1.25em;
 		text-decoration: none;
 	}
 
-	:where(.blt-prose, .blt-comments, .blt-404, .blt-no-results) :is(button, input[type="submit"]):hover {
-		background: var(--blt-primary-hover);
-		color: var(--blt-on-primary);
+	:where(.fl-canvas-prose, .fl-canvas-comments, .fl-canvas-404, .fl-canvas-no-results) :is(button, input[type="submit"]):hover {
+		background: var(--fl-canvas-primary-hover);
+		color: var(--fl-canvas-on-primary);
 	}
 
 	/* Text fields in Beaver Builder modules get the same look, so a contact form is not left with browser defaults. */
-	:where(.blt-comments, .blt-404, .blt-no-results, .blt-prose) :is(input:not([type="submit"]):not([type="checkbox"]), textarea),
+	:where(.fl-canvas-comments, .fl-canvas-404, .fl-canvas-no-results, .fl-canvas-prose) :is(input:not([type="submit"]):not([type="checkbox"]), textarea),
 	:where(.fl-builder-content) :is(input:is(:not([type]), [type="text"], [type="email"], [type="tel"], [type="url"], [type="search"], [type="password"], [type="number"]), textarea) {
-		background: var(--blt-surface);
-		border: 1px solid var(--blt-line);
-		border-radius: var(--blt-radius);
-		color: var(--blt-text);
+		background: var(--fl-canvas-surface);
+		border: 1px solid var(--fl-canvas-line);
+		border-radius: var(--fl-canvas-radius);
+		color: var(--fl-canvas-text);
 		padding: 0.6em 0.75em;
 	}
 
-	:where(.blt-comments, .blt-404, .blt-no-results, .blt-prose) :is(input:not([type="submit"]):not([type="checkbox"]), textarea) {
+	:where(.fl-canvas-comments, .fl-canvas-404, .fl-canvas-no-results, .fl-canvas-prose) :is(input:not([type="submit"]):not([type="checkbox"]), textarea) {
 		width: 100%;
 	}
 
 	.search-form { display: flex; gap: 0.5rem; max-width: 32rem; }
 	.search-form label { flex: 1; }
 
-	.blt-entry-meta { color: var(--blt-muted); font-size: 0.875rem; margin: 0; }
-	.blt-entry-meta a { color: inherit; }
-	.blt-sep { margin-inline: 0.25em; }
+	.fl-canvas-entry-meta { color: var(--fl-canvas-muted); font-size: 0.875rem; margin: 0; }
+	.fl-canvas-entry-meta a { color: inherit; }
+	.fl-canvas-sep { margin-inline: 0.25em; }
 
-	.blt-archive-header { margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
-	.blt-archive-description { color: var(--blt-muted); }
+	.fl-canvas-archive-header { margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
+	.fl-canvas-archive-description { color: var(--fl-canvas-muted); }
 
-	.blt-loop-item { border-top: 1px solid var(--blt-line); display: grid; gap: 1.25rem; padding-block: 2rem; }
-	.blt-loop-item:first-child { border-top: 0; padding-top: 0; }
-	.blt-loop-item__thumb img { border-radius: var(--blt-radius); display: block; }
-	.blt-loop-item__title { margin: 0 0 0.3em; }
-	.blt-loop-item__title a { color: var(--blt-heading); text-decoration: none; }
-	.blt-loop-item__title a:hover { color: var(--blt-link-hover); }
-	.blt-loop-item__excerpt p { margin: 0.75em 0 0; }
-	.blt-loop-item.sticky { border-left: 3px solid var(--blt-primary); padding-left: 1.25rem; }
+	.fl-canvas-loop-item { border-top: 1px solid var(--fl-canvas-line); display: grid; gap: 1.25rem; padding-block: 2rem; }
+	.fl-canvas-loop-item:first-child { border-top: 0; padding-top: 0; }
+	.fl-canvas-loop-item__thumb img { border-radius: var(--fl-canvas-radius); display: block; }
+	.fl-canvas-loop-item__title { margin: 0 0 0.3em; }
+	.fl-canvas-loop-item__title a { color: var(--fl-canvas-heading); text-decoration: none; }
+	.fl-canvas-loop-item__title a:hover { color: var(--fl-canvas-link-hover); }
+	.fl-canvas-loop-item__excerpt p { margin: 0.75em 0 0; }
+	.fl-canvas-loop-item.sticky { border-left: 3px solid var(--fl-canvas-primary); padding-left: 1.25rem; }
 
 	@media (min-width: 768px) {
-		.blt-loop-item:has(.blt-loop-item__thumb) { grid-template-columns: 14rem 1fr; }
+		.fl-canvas-loop-item:has(.fl-canvas-loop-item__thumb) { grid-template-columns: 14rem 1fr; }
 	}
 
-	.blt-entry__header { margin-bottom: 2rem; }
-	.blt-entry__thumb { margin: 0 0 2rem; }
-	.blt-entry__thumb img { border-radius: var(--blt-radius); display: block; width: 100%; }
-	.blt-entry__footer { border-top: 1px solid var(--blt-line); margin-top: 3rem; padding-top: 1.5rem; }
-	.blt-entry__tags { color: var(--blt-muted); font-size: 0.875rem; }
-	.blt-entry:not(.type-post) .blt-entry__footer { border: 0; margin: 0; padding: 0; }
+	.fl-canvas-entry__header { margin-bottom: 2rem; }
+	.fl-canvas-entry__thumb { margin: 0 0 2rem; }
+	.fl-canvas-entry__thumb img { border-radius: var(--fl-canvas-radius); display: block; width: 100%; }
+	.fl-canvas-entry__footer { border-top: 1px solid var(--fl-canvas-line); margin-top: 3rem; padding-top: 1.5rem; }
+	.fl-canvas-entry__tags { color: var(--fl-canvas-muted); font-size: 0.875rem; }
+	.fl-canvas-entry:not(.type-post) .fl-canvas-entry__footer { border: 0; margin: 0; padding: 0; }
 
 	.post-navigation .nav-links, .pagination .nav-links { display: flex; flex-wrap: wrap; gap: 1rem; }
 	.post-navigation .nav-links { justify-content: space-between; }
 	/* Page numbers read as one group, unlike the previous and next post links, which sit at either side. */
 	.pagination .nav-links { justify-content: center; }
-	.blt-post-nav__label { color: var(--blt-muted); display: block; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
+	.fl-canvas-post-nav__label { color: var(--fl-canvas-muted); display: block; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
 	.pagination { margin-top: 2rem; }
 	.pagination .page-numbers.current { font-weight: 700; }
 
-	.blt-comments { border-top: 1px solid var(--blt-line); padding-top: 2rem; }
-	.blt-comment-list { list-style: none; margin: 0 0 2rem; padding: 0; }
-	.blt-comment-list .children { list-style: none; padding-left: 1.5rem; }
-	.blt-comment-list .comment-body { border-bottom: 1px solid var(--blt-line); padding-block: 1.25rem; }
-	.blt-comment-list .avatar { border-radius: 50%; float: left; margin-right: 0.75rem; }
-	.blt-comment-list .comment-metadata { color: var(--blt-muted); font-size: 0.8125rem; }
-	.blt-comment-list .bypostauthor > .comment-body { border-left: 3px solid var(--blt-primary); padding-left: 1rem; }
+	.fl-canvas-comments { border-top: 1px solid var(--fl-canvas-line); padding-top: 2rem; }
+	.fl-canvas-comment-list { list-style: none; margin: 0 0 2rem; padding: 0; }
+	.fl-canvas-comment-list .children { list-style: none; padding-left: 1.5rem; }
+	.fl-canvas-comment-list .comment-body { border-bottom: 1px solid var(--fl-canvas-line); padding-block: 1.25rem; }
+	.fl-canvas-comment-list .avatar { border-radius: 50%; float: left; margin-right: 0.75rem; }
+	.fl-canvas-comment-list .comment-metadata { color: var(--fl-canvas-muted); font-size: 0.8125rem; }
+	.fl-canvas-comment-list .bypostauthor > .comment-body { border-left: 3px solid var(--fl-canvas-primary); padding-left: 1rem; }
 
 	/* A design system's typography floor sizes .fl-ds-page h2 as clamp(--ds-text-2xl, 4.5vw, --ds-text-4xl) and h3 as clamp(--ds-text-xl, 4vw, --ds-text-3xl), unlayered, so these titles set those tokens to their own size (the comment headings to the browser's default) to stay below the page title. */
-	.blt-loop-item__title {
+	.fl-canvas-loop-item__title {
 		--ds-text-2xl: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
 		--ds-text-4xl: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
 		font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
 	}
 
-	.blt-comments__title { --ds-text-2xl: 1.5em; --ds-text-4xl: 1.5em; }
-	.blt-comments .comment-reply-title { --ds-text-xl: 1.17em; --ds-text-3xl: 1.17em; }
+	.fl-canvas-comments__title { --ds-text-2xl: 1.5em; --ds-text-4xl: 1.5em; }
+	.fl-canvas-comments .comment-reply-title { --ds-text-xl: 1.17em; --ds-text-3xl: 1.17em; }
 
-	.blt-404 { text-align: center; }
-	.blt-404 .search-form { margin: 0 auto 1.25em; }
+	.fl-canvas-404 { text-align: center; }
+	.fl-canvas-404 .search-form { margin: 0 auto 1.25em; }
 }

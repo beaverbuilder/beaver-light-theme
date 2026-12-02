@@ -2,14 +2,14 @@
 /**
  * The styling chain, width parity, and asset loading.
  *
- * Every visual value the theme's CSS uses is a --blt-* property, printed once
+ * Every visual value the theme's CSS uses is a --fl-canvas-* property, printed once
  * per request. Each role resolves on its own: a design system token wins by
- * mere presence (a known name, else one Beaver_Light_Color_Inference picked from the
+ * mere presence (a known name, else one Beaver_Canvas_Color_Inference picked from the
  * values; a known muted name too faint to read is left out), then Global
  * Styles, then the theme default. One look, so
  * every change is incremental (see CONTRIBUTING.md).
  *
- * @package Beaver_Light
+ * @package Beaver_Canvas
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Styling chain and assets.
  */
-final class Beaver_Light_Styles {
+final class Beaver_Canvas_Styles {
 
 	/**
 	 * Wire assets and the theme.json width filter.
@@ -95,9 +95,9 @@ final class Beaver_Light_Styles {
 			self::roles()
 		);
 
-		$design_fonts = $in_editor ? Beaver_Light_Design_Fonts::values() : array();
+		$design_fonts = $in_editor ? Beaver_Canvas_Design_Fonts::values() : array();
 
-		return array_merge( $defaults, Beaver_Light_Global_Styles::values(), $design_fonts );
+		return array_merge( $defaults, Beaver_Canvas_Global_Styles::values(), $design_fonts );
 	}
 
 	/**
@@ -109,8 +109,8 @@ final class Beaver_Light_Styles {
 	 */
 	public static function bridge_css( bool $in_editor = false ): string {
 		$fallbacks = self::fallbacks( $in_editor );
-		$inferred  = Beaver_Light_Color_Inference::roles();
-		$rejected  = Beaver_Light_Color_Inference::rejected();
+		$inferred  = Beaver_Canvas_Color_Inference::roles();
+		$rejected  = Beaver_Canvas_Color_Inference::rejected();
 		$widths    = self::widths();
 		$lines     = array();
 
@@ -120,15 +120,15 @@ final class Beaver_Light_Styles {
 			$tokens   = array_values( array_diff( $def[0], $skip ) );
 
 			// An inferred name comes from a stored option, so only a plain token name is printed.
-			if ( is_string( $inferred[ $role ] ?? null ) && preg_match( Beaver_Light_Design_Tokens::COLOR_NAME, '--ds-' . $inferred[ $role ] ) ) {
+			if ( is_string( $inferred[ $role ] ?? null ) && preg_match( Beaver_Canvas_Design_Tokens::COLOR_NAME, '--ds-' . $inferred[ $role ] ) ) {
 				$tokens[] = $inferred[ $role ];
 			}
 
-			$lines[] = sprintf( '--blt-%s: %s;', $role, self::chain( $tokens, $fallback ) );
+			$lines[] = sprintf( '--fl-canvas-%s: %s;', $role, self::chain( $tokens, $fallback ) );
 		}
 
-		$lines[] = '--blt-site-width: ' . $widths['site'] . ';';
-		$lines[] = '--blt-gutter: ' . $widths['gutter'] . ';';
+		$lines[] = '--fl-canvas-site-width: ' . $widths['site'] . ';';
+		$lines[] = '--fl-canvas-gutter: ' . $widths['gutter'] . ';';
 
 		return ':root{' . implode( '', $lines ) . '}';
 	}
@@ -197,7 +197,7 @@ final class Beaver_Light_Styles {
 	 * @return array
 	 */
 	public static function editor_settings( array $settings ): array {
-		$settings['styles'][] = array( 'css' => Beaver_Light_Global_Styles::palette_css() . self::bridge_css( true ) );
+		$settings['styles'][] = array( 'css' => Beaver_Canvas_Global_Styles::palette_css() . self::bridge_css( true ) );
 
 		return $settings;
 	}
@@ -209,15 +209,15 @@ final class Beaver_Light_Styles {
 	 * @return void
 	 */
 	public static function enqueue(): void {
-		wp_enqueue_style( 'blt-theme', BEAVER_LIGHT_URI . '/assets/css/theme.css', array(), BEAVER_LIGHT_VERSION );
-		wp_enqueue_style( 'blt-chrome', BEAVER_LIGHT_URI . '/assets/css/chrome.css', array( 'blt-theme' ), BEAVER_LIGHT_VERSION );
-		wp_add_inline_style( 'blt-theme', Beaver_Light_Global_Styles::palette_css() . self::bridge_css() );
+		wp_enqueue_style( 'fl-canvas-theme', BEAVER_CANVAS_URI . '/assets/css/theme.css', array(), BEAVER_CANVAS_VERSION );
+		wp_enqueue_style( 'fl-canvas-chrome', BEAVER_CANVAS_URI . '/assets/css/chrome.css', array( 'fl-canvas-theme' ), BEAVER_CANVAS_VERSION );
+		wp_add_inline_style( 'fl-canvas-theme', Beaver_Canvas_Global_Styles::palette_css() . self::bridge_css() );
 
 		wp_enqueue_script(
-			'blt-navigation',
-			BEAVER_LIGHT_URI . '/assets/js/navigation.js',
+			'fl-canvas-navigation',
+			BEAVER_CANVAS_URI . '/assets/js/navigation.js',
 			array(),
-			BEAVER_LIGHT_VERSION,
+			BEAVER_CANVAS_VERSION,
 			array(
 				'in_footer' => true,
 				'strategy'  => 'defer',

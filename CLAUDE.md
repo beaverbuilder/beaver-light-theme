@@ -1,4 +1,4 @@
-# Beaver Light: development guide
+# Beaver Builder Canvas: development guide
 
 Instructions for an agent working on this repository. Read `CONTRIBUTING.md`
 first; it holds the principles that decide what belongs in the theme, and this
@@ -38,11 +38,12 @@ plugin.
 
 ## Names
 
-- The theme is Beaver Light; its slug, folder and text domain are
-  `beaver-light`. "BLT" is its nickname, used in copy and in CSS names.
-- PHP functions, hooks, filters and global variables use the `beaver_light_`
-  prefix, constants `BEAVER_LIGHT_` and classes `Beaver_Light_`. CSS classes
-  and script and style handles use `blt-`, and custom properties `--blt-`.
+- The theme is Beaver Builder Canvas; its slug, folder and text domain are
+  `beaver-builder-canvas`. It has no nickname; use the full name in copy.
+- PHP functions, hooks, filters and global variables use the `beaver_canvas_`
+  prefix, constants `BEAVER_CANVAS_` and classes `Beaver_Canvas_`. CSS classes,
+  body classes, cascade layers and script and style handles use `fl-canvas-`,
+  and custom properties `--fl-canvas-`.
 - Never define `FL_THEME_VERSION`.
 
 ## Public surface
@@ -60,7 +61,7 @@ Every pull request runs three checks, and all three must pass:
 |---|---|
 | `Lint` | `composer install`, then `composer lint` |
 | `Test` | `composer test` (needs a local MySQL and a throwaway database; see `CONTRIBUTING.md`) |
-| `Theme Check` | `.github/scripts/build-zip.sh`, then `rm -rf build/extract && unzip -q build/beaver-light.zip -d build/extract && php .github/scripts/check-metadata.php build/extract/beaver-light` |
+| `Theme Check` | `.github/scripts/build-zip.sh`, then `rm -rf build/extract && unzip -q build/beaver-builder-canvas.zip -d build/extract && php .github/scripts/check-metadata.php build/extract/beaver-builder-canvas` |
 
 Add or update a test in `tests/` when you add or change logic. Do not switch
 off a lint rule or baseline a finding to get a check green.
@@ -75,5 +76,5 @@ The release zip is built from `.gitattributes`: every path marked
 ## Leave alone
 
 - The changelog section of `readme.txt`. Maintainers write it at release.
-- `Version`, `Stable tag` and `BEAVER_LIGHT_VERSION`, which change together at release.
+- `Version`, `Stable tag` and `BEAVER_CANVAS_VERSION`, which change together at release.
 - `.github/workflows/`. A change there needs a maintainer's review.
