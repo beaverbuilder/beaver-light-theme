@@ -1,7 +1,7 @@
 === Beaver Light ===
 Contributors: beaverbuilder
 Requires at least: 6.6
-Tested up to: 6.9
+Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 0.2.0-demo
 License: GPLv2 or later
@@ -20,7 +20,7 @@ Working with an AI agent? `AGENTS.md` in the theme folder maps the theme's CSS v
 * No settings panels. Logo, site title, menus and Additional CSS come from WordPress itself.
 * Beaver Themer ready: headers, footers and Parts, including Parts saved against the classic Beaver Builder Theme hooks.
 * Builder pages run full width with no theme title; native pages get a comfortable reading width that lines up with your builder rows.
-* No frameworks, no jQuery, no build step. Two small stylesheets and a one-kilobyte menu script.
+* No frameworks, no jQuery, no build step. Two small stylesheets and a small menu script.
 
 == Frequently Asked Questions ==
 
