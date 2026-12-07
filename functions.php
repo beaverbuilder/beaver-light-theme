@@ -21,6 +21,7 @@ require BEAVER_LIGHT_DIR . '/inc/template-tags.php';
 require BEAVER_LIGHT_DIR . '/inc/class-beaver-light-hooks.php';
 require BEAVER_LIGHT_DIR . '/inc/class-beaver-light-compat-fl.php';
 require BEAVER_LIGHT_DIR . '/inc/class-beaver-light-themer.php';
+require BEAVER_LIGHT_DIR . '/inc/class-beaver-light-themer-legacy-parts.php';
 require BEAVER_LIGHT_DIR . '/inc/class-beaver-light-chrome.php';
 require BEAVER_LIGHT_DIR . '/inc/class-beaver-light-global-styles.php';
 require BEAVER_LIGHT_DIR . '/inc/class-beaver-light-design-system.php';
@@ -35,6 +36,7 @@ require BEAVER_LIGHT_DIR . '/inc/class-beaver-light-customizer.php';
 
 Beaver_Light_Compat_FL::init();
 Beaver_Light_Themer::init();
+Beaver_Light_Themer_Legacy_Parts::init();
 Beaver_Light_Chrome::init();
 Beaver_Light_Design_System::init();
 Beaver_Light_Styles::init();
