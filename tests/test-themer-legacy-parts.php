@@ -44,6 +44,7 @@ class Test_Themer_Legacy_Parts extends Beaver_Light_Test_Case {
 
 		$this->assertSame( 'beaver_light_header_after', get_post_meta( $post->ID, '_fl_theme_layout_hook', true ) );
 		$this->assertSame( array( 'beaver_light_header_after' ), get_post_meta( $post->ID, '_fl_theme_layout_hook' ) );
+		$this->assertSame( array(), $this->group_labels_beyond_canonical() );
 	}
 
 	/**
@@ -56,6 +57,7 @@ class Test_Themer_Legacy_Parts extends Beaver_Light_Test_Case {
 			do_action( 'add_meta_boxes_fl-theme-layout', $post );
 
 			$this->assertSame( $canonical, get_post_meta( $post->ID, '_fl_theme_layout_hook', true ), $alias );
+			$this->assertContains( $canonical, Beaver_Light_Hooks::names(), "{$alias} maps to a hook the dropdown lists" );
 		}
 	}
 
@@ -133,9 +135,11 @@ class Test_Themer_Legacy_Parts extends Beaver_Light_Test_Case {
 	 * A saved value that is not a plain hook name is never printed into the dropdown.
 	 */
 	public function test_unsafe_hook_name_is_not_listed() {
-		do_action( 'add_meta_boxes_fl-theme-layout', $this->part( 'x" onfocus="alert(1)' ) );
+		foreach ( array( 'x" onfocus="alert(1)', '<script>', 'a&b', 'two words', "trailing\n" ) as $hook ) {
+			do_action( 'add_meta_boxes_fl-theme-layout', $this->part( $hook ) );
 
-		$this->assertSame( array(), Beaver_Light_Themer_Legacy_Parts::add_unlisted_hook( array() ) );
+			$this->assertSame( array(), Beaver_Light_Themer_Legacy_Parts::add_unlisted_hook( array() ), $hook );
+		}
 	}
 
 	/**
@@ -145,7 +149,7 @@ class Test_Themer_Legacy_Parts extends Beaver_Light_Test_Case {
 	 * @return WP_Post
 	 */
 	private function part( string $hook ): WP_Post {
-		$post = self::factory()->post->create_and_get( array( 'post_type' => 'post' ) );
+		$post = self::factory()->post->create_and_get( array( 'post_type' => 'fl-theme-layout' ) );
 		update_post_meta( $post->ID, '_fl_theme_layout_type', 'part' );
 		update_post_meta( $post->ID, '_fl_theme_layout_hook', $hook );
 

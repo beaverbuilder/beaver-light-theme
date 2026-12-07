@@ -55,7 +55,7 @@ final class Beaver_Light_Themer_Legacy_Parts {
 	 * @param WP_Post $post The layout being edited.
 	 * @return void
 	 */
-	public static function prepare_edit_screen( $post ): void {
+	public static function prepare_edit_screen( WP_Post $post ): void {
 		$saved     = (string) get_post_meta( $post->ID, self::META_KEY, true );
 		$canonical = array_search( $saved, Beaver_Light_Compat_FL::MAP, true );
 
@@ -64,7 +64,7 @@ final class Beaver_Light_Themer_Legacy_Parts {
 		}
 
 		if ( false !== $canonical ) {
-			// The next save then stores the canonical name, which fires at the same position.
+			// The next save stores the canonical name: same position, though its order among Parts may shift.
 			self::$canonical[ $post->ID ] = $canonical;
 			add_filter( 'get_post_metadata', array( __CLASS__, 'filter_saved_hook' ), 10, 3 );
 			return;
@@ -104,8 +104,8 @@ final class Beaver_Light_Themer_Legacy_Parts {
 		$groups = is_array( $groups ) ? $groups : array();
 		$hook   = self::$unlisted;
 
-		// Themer prints option values unescaped, so only a plain hook name is listed.
-		if ( ! preg_match( '/^[A-Za-z0-9_\-.:\/]+$/', $hook ) || self::is_listed( $groups, $hook ) ) {
+		// Themer prints option values unescaped, so only a plain hook name is listed; any other is still emptied by a save.
+		if ( ! preg_match( '/^[A-Za-z0-9_\-.:\/]+$/D', $hook ) || self::is_listed( $groups, $hook ) ) {
 			return $groups;
 		}
 
