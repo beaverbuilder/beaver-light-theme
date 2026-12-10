@@ -172,7 +172,9 @@ class Test_Design_Fonts extends Beaver_Canvas_Test_Case {
 	}
 
 	/**
-	 * A post editor keeps Global Styles under the token, as the front end does, since a post without the design system's tokens has opted out or lacks that token; run through the filter, so the context must reach the callback.
+	 * A post editor keeps Global Styles under the token, as the front end does (see fallbacks()).
+	 *
+	 * Runs through the filter, so the editor context must reach the callback.
 	 */
 	public function test_post_editor_bridge_keeps_global_styles() {
 		FLBuilderGlobalStyles::$settings = (object) array( 'text_typography' => array( 'font_family' => 'Open Sans' ) );
