@@ -210,38 +210,57 @@ class Test_Color_Inference extends Beaver_Canvas_Test_Case {
 	}
 
 	/**
-	 * A named primary that works on the lightest color, or a named ground, keeps the light ground.
+	 * The ground stays light for a primary that works on the lightest color, a bright primary without dark variants, a named ground or heading, or an unmeasurable primary.
 	 *
 	 * @return array
 	 */
 	public function data_light_ground_kept() {
+		$volt = array( '--ds-color-primary' => '#C6F432' );
+
 		return array(
-			'primary works on light' => array( array( '--ds-color-primary' => '#1d4ed8' ), 'color-paper' ),
-			'named text'             => array(
+			'primary works on light' => array( array( '--ds-color-primary' => '#1d4ed8' ) ),
+			'bright brand'           => array(
 				array(
-					'--ds-color-primary' => '#C6F432',
-					'--ds-color-text'    => '#111111',
+					'--ds-color-cream'   => '#f8f5ef',
+					'--ds-color-primary' => '#F59E0B',
 				),
-				'color-paper',
 			),
+			'no dark variant'        => array( $volt ),
+			'named surface'          => array( $volt + array( '--ds-color-surface' => '#fafafa' ) ),
+			'named heading'          => array( $volt + array( '--ds-color-heading' => '#111111' ) ),
+			'unmeasurable primary'   => array( array( '--ds-color-primary' => 'oklch(90% 0.2 120)' ) ),
 		);
 	}
 
 	/**
-	 * The ground stays light unless a named primary is the only signal and fails there.
+	 * The ground flips only when a named primary fails on the lightest color, nothing names the ground, and the variants sit at the dark end.
 	 *
 	 * @dataProvider data_light_ground_kept
 	 *
-	 * @param array  $extra   Tokens added to a paper and ink pair.
-	 * @param string $surface Expected surface.
+	 * @param array $extra Tokens added to a light and a dark color.
 	 */
-	public function test_light_ground_kept( array $extra, string $surface ) {
+	public function test_light_ground_kept( array $extra ) {
 		$tokens = array(
 			'--ds-color-paper' => '#ffffff',
-			'--ds-color-ink'   => '#111111',
+			'--ds-color-coal'  => '#111111',
 		) + $extra;
 
-		$this->assertSame( $surface, Beaver_Canvas_Color_Inference::infer( $tokens )['surface'] );
+		$this->assertSame( 'color-coal', Beaver_Canvas_Color_Inference::infer( $tokens )['text'] );
+	}
+
+	/**
+	 * A named text decides the ground, so a primary that fails on the lightest color flips nothing.
+	 */
+	public function test_named_text_keeps_light_ground() {
+		$roles = Beaver_Canvas_Color_Inference::infer(
+			array(
+				'--ds-color-paper'   => '#ffffff',
+				'--ds-color-text'    => '#111111',
+				'--ds-color-primary' => '#C6F432',
+			)
+		);
+
+		$this->assertSame( 'color-paper', $roles['surface'] );
 	}
 
 	/**

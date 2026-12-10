@@ -123,7 +123,7 @@ final class Beaver_Canvas_Color_Rules {
 	 * @return bool Whether both roles are set.
 	 */
 	private function infer_surface_and_text(): bool {
-		$named   = isset( $this->roles['surface'] ) || isset( $this->roles['text'] );
+		$named   = isset( $this->roles['surface'] ) || isset( $this->roles['text'] ) || isset( $this->roles['heading'] );
 		$ground  = $this->palette->ground( $named ? null : ( $this->roles['primary'] ?? null ), self::UI_CONTRAST );
 		$surface = $this->roles['surface'] ?? $ground[0];
 		$text    = $this->roles['text'] ?? $ground[1];

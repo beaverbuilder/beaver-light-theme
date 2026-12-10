@@ -65,7 +65,7 @@ final class Beaver_Canvas_Color_Palette {
 	}
 
 	/**
-	 * Surface and text picks: the lightest and the darkest color, swapped when the anchor only works as a fill on the darkest, as a named primary does on a dark ground.
+	 * Surface and text picks: the lightest and the darkest color, swapped when the anchor only works as a fill on the darkest, as a named primary does on a dark ground, and the surface variants cluster there.
 	 *
 	 * @since 0.1.0
 	 * @param string|null $anchor Token name of a named primary, or null to keep the light ground.
@@ -83,7 +83,28 @@ final class Beaver_Canvas_Color_Palette {
 
 		$on_dark = null !== $anchor && null !== $light && $this->ratio( $anchor, $light ) < $min && $this->ratio( $anchor, (string) $dark ) >= $min;
 
+		// A bright brand fails on white too, so the variants (raised, sunken) decide which end the ground is.
+		$on_dark = $on_dark && $this->variants( (string) $dark ) > $this->variants( (string) $light );
+
 		return $on_dark ? array( $dark, $light ) : array( $light, $dark );
+	}
+
+	/**
+	 * How many other neutrals sit too close to a color to tell apart as a line, the way a ground's variants do.
+	 *
+	 * @since 0.1.0
+	 * @param string $name Token name.
+	 * @return int
+	 */
+	private function variants( string $name ): int {
+		$count = 0;
+
+		foreach ( $this->colors as $other => $rgb ) {
+			$neutral = Beaver_Canvas_Color::saturation( $rgb ) <= Beaver_Canvas_Color_Rules::NEUTRAL_MAX_SATURATION;
+			$count  += (int) ( (string) $other !== $name && $neutral && $this->ratio( (string) $other, $name ) < Beaver_Canvas_Color_Rules::LINE_MIN_CONTRAST );
+		}
+
+		return $count;
 	}
 
 	/**

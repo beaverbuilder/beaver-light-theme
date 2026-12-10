@@ -66,7 +66,8 @@ final class Beaver_Canvas_Design_System {
 	/**
 	 * The design system the current request renders under, else the site default, which is all an older plugin can tell the theme.
 	 *
-	 * Call it no earlier than wp_enqueue_scripts on the front end; in the post editor it answers for the post being edited.
+	 * Call it after the wp action on the front end; in the post editor it answers for the post being edited. The read's null
+	 * also covers a page that opts out, where the default's names are simply absent and the bridge falls through.
 	 *
 	 * @since 0.1.0
 	 * @return WP_Post|null
