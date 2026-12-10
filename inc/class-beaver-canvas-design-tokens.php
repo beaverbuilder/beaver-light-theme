@@ -1,10 +1,10 @@
 <?php
 /**
- * Read the site default design system's tokens: colors, and single values such as font families.
+ * Read a design system's tokens: colors, and single values such as font families.
  *
  * Uses only the design system plugin's public token read,
- * DesignSystemPostType::get_structured_data()['tokens'], on the post
- * Beaver_Canvas_Design_System::default_post() returns; it holds names and values as stored.
+ * DesignSystemPostType::get_structured_data()['tokens'], on a post
+ * Beaver_Canvas_Design_System returns; it holds names and values as stored.
  *
  * @package Beaver_Canvas
  */

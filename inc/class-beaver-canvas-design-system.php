@@ -3,8 +3,9 @@
  * Tier 1 of the styling chain: the Beaver Builder AI design system.
  *
  * The theme only uses the plugin's public seams: the site default read
- * DesignSystemPostType::get_default(), the site-wide loading filter and the
- * .fl-ds-page scope class its typography floor targets.
+ * DesignSystemPostType::get_default(), the current request read
+ * DesignSystemRequestCache::for_current_request(), the site-wide loading filter
+ * and the .fl-ds-page scope class its typography floor targets.
  *
  * @package Beaver_Canvas
  */
@@ -20,6 +21,11 @@ final class Beaver_Canvas_Design_System {
 	 * The design system plugin's post type class.
 	 */
 	const POST_TYPE = '\FL\DesignSystem\DesignSystem\DesignSystemPostType';
+
+	/**
+	 * The design system plugin's request cache class, which answers for the current request.
+	 */
+	const REQUEST_CACHE = '\FL\DesignSystem\DesignSystem\DesignSystemRequestCache';
 
 	/**
 	 * Wire the site-wide loading answer.
@@ -55,6 +61,22 @@ final class Beaver_Canvas_Design_System {
 		$post = call_user_func( array( self::POST_TYPE, 'get_default' ) );
 
 		return $post instanceof WP_Post ? $post : null;
+	}
+
+	/**
+	 * The design system the current request renders under, else the site default, which is all an older plugin can tell the theme.
+	 *
+	 * Call it after the wp action on the front end; in the post editor it answers for the post being edited. The read's null
+	 * also covers a page that opts out, where the default's names are simply absent and the bridge falls through.
+	 *
+	 * @since 0.1.0
+	 * @return WP_Post|null
+	 */
+	public static function request_post(): ?WP_Post {
+		$read = array( self::REQUEST_CACHE, 'for_current_request' );
+		$post = is_callable( $read ) ? call_user_func( $read ) : null;
+
+		return $post instanceof WP_Post ? $post : self::default_post();
 	}
 
 	/**
