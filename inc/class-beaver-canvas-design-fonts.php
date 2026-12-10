@@ -98,10 +98,15 @@ final class Beaver_Canvas_Design_Fonts {
 	}
 
 	/**
-	 * Give the Style Book the body and heading fonts the front end resolves, as theme.json styles.
+	 * Give admin and REST requests, such as the Style Book, the design system's body and heading fonts as theme.json styles.
 	 *
 	 * Front-end requests are left alone: core prints these styles unlayered, so
 	 * there they would beat child theme CSS and reach headings in builder layouts.
+	 * A role the incoming data already sets, as a child theme's theme.json may,
+	 * is kept, so Global Styles shows the font the front end prints.
+	 * The post editor deliberately gets the design system font here too
+	 * (`fallbacks( true )`); its canvas follows the post through editor.css,
+	 * which prints after core's global styles.
 	 *
 	 * @since 0.1.0
 	 * @param WP_Theme_JSON_Data $theme_json Theme JSON data.
@@ -114,17 +119,22 @@ final class Beaver_Canvas_Design_Fonts {
 			return $theme_json;
 		}
 
+		$styles    = $theme_json->get_data()['styles'] ?? array();
 		$fallbacks = Beaver_Canvas_Styles::fallbacks( true );
+		$feed      = array();
+
+		if ( ! isset( $styles['typography']['fontFamily'] ) ) {
+			$feed['typography'] = array( 'fontFamily' => $fallbacks['font-body'] );
+		}
+
+		if ( ! isset( $styles['elements']['heading']['typography']['fontFamily'] ) ) {
+			$feed['elements'] = array( 'heading' => array( 'typography' => array( 'fontFamily' => $fallbacks['font-heading'] ) ) );
+		}
 
 		return $theme_json->update_with(
 			array(
 				'version' => 3,
-				'styles'  => array(
-					'typography' => array( 'fontFamily' => $fallbacks['font-body'] ),
-					'elements'   => array(
-						'heading' => array( 'typography' => array( 'fontFamily' => $fallbacks['font-heading'] ) ),
-					),
-				),
+				'styles'  => $feed,
 			)
 		);
 	}

@@ -28,7 +28,7 @@ final class Beaver_Canvas_Styles {
 	public static function init(): void {
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue' ) );
 		add_filter( 'wp_theme_json_data_theme', array( __CLASS__, 'theme_json_widths' ) );
-		add_filter( 'block_editor_settings_all', array( __CLASS__, 'editor_settings' ) );
+		add_filter( 'block_editor_settings_all', array( __CLASS__, 'editor_settings' ), 10, 2 );
 	}
 
 	/**
@@ -81,10 +81,10 @@ final class Beaver_Canvas_Styles {
 	}
 
 	/**
-	 * The value each role falls back to under its tokens: in an editor the design system's resolved font family (a front-end page without its tokens never loaded its fonts), then Global Styles, then the theme default.
+	 * The value each role falls back to under its tokens: in an editor without a post the design system's resolved font family (a post or front-end page without its tokens has opted out or never loaded its fonts), then Global Styles, then the theme default.
 	 *
 	 * @since 0.1.0
-	 * @param bool $in_editor Whether the request renders a block editor or the Style Book.
+	 * @param bool $in_editor Whether the request renders an editor without a post, such as the Style Book.
 	 * @return array Role => CSS value.
 	 */
 	public static function fallbacks( bool $in_editor = false ): array {
@@ -104,7 +104,7 @@ final class Beaver_Canvas_Styles {
 	 * The :root block that resolves every role through the chain, without rejected names and with any inferred color token after the listed names.
 	 *
 	 * @since 0.1.0
-	 * @param bool $in_editor Whether the request renders a block editor or the Style Book (see fallbacks()).
+	 * @param bool $in_editor Whether the request renders an editor without a post, such as the Style Book (see fallbacks()).
 	 * @return string
 	 */
 	public static function bridge_css( bool $in_editor = false ): string {
@@ -193,11 +193,13 @@ final class Beaver_Canvas_Styles {
 	 * The editor scopes these styles to its canvas, turning :root into .editor-styles-wrapper.
 	 *
 	 * @since 0.1.0
-	 * @param array $settings Block editor settings.
+	 * @param array                        $settings Block editor settings.
+	 * @param WP_Block_Editor_Context|null $context  Block editor context; a post editor has a post, the Style Book has none.
 	 * @return array
 	 */
-	public static function editor_settings( array $settings ): array {
-		$settings['styles'][] = array( 'css' => Beaver_Canvas_Global_Styles::palette_css() . self::bridge_css( true ) );
+	public static function editor_settings( array $settings, ?WP_Block_Editor_Context $context = null ): array {
+		$has_post             = null !== $context && null !== $context->post;
+		$settings['styles'][] = array( 'css' => Beaver_Canvas_Global_Styles::palette_css() . self::bridge_css( ! $has_post ) );
 
 		return $settings;
 	}
