@@ -117,16 +117,19 @@ final class Beaver_Canvas_Color_Rules {
 	}
 
 	/**
-	 * Surface and text are the lightest and darkest colors (see Beaver_Canvas_Color_Palette::ground()), committed only together and at text contrast.
+	 * Surface is the lightest color and text the darkest, committed only together and at text contrast.
 	 *
 	 * @since 0.1.0
 	 * @return bool Whether both roles are set.
 	 */
 	private function infer_surface_and_text(): bool {
-		$named   = isset( $this->roles['surface'] ) || isset( $this->roles['text'] ) || isset( $this->roles['heading'] );
-		$ground  = $this->palette->ground( $named ? null : ( $this->roles['primary'] ?? null ), self::UI_CONTRAST );
-		$surface = $this->roles['surface'] ?? $ground[0];
-		$text    = $this->roles['text'] ?? $ground[1];
+		$surface = $this->roles['surface'] ?? $this->palette->best( null, array( 'Beaver_Canvas_Color', 'luminance' ) );
+		$text    = $this->roles['text'] ?? $this->palette->best(
+			null,
+			static function ( array $rgb ): float {
+				return -Beaver_Canvas_Color::luminance( $rgb );
+			}
+		);
 
 		if ( null === $surface || null === $text || $this->palette->ratio( $text, $surface ) < self::TEXT_CONTRAST ) {
 			return false;

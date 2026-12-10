@@ -98,17 +98,4 @@ class Test_Design_System_Request extends Beaver_Canvas_Test_Case {
 
 		$this->assertStringContainsString( '--fl-canvas-surface: var(--ds-color-surface, var(--ds-color-ground, var(--ds-color-canvas, #ffffff)));', $editor );
 	}
-
-	/**
-	 * A dark page design system with unfamiliar ground names and a named primary gets a dark surface and light text.
-	 */
-	public function test_dark_page_with_named_primary() {
-		$dark = self::fixture( 'agent-dark' ) + array( '--ds-color-primary' => '#C6F432' );
-		$this->render_page_design_system( self::fixture( 'agent-plain' ), $dark );
-
-		$css = Beaver_Canvas_Styles::bridge_css();
-
-		$this->assertStringContainsString( '--fl-canvas-surface: var(--ds-color-surface, var(--ds-color-ground, var(--ds-color-night, #ffffff)));', $css );
-		$this->assertStringContainsString( '--fl-canvas-text: var(--ds-color-text, var(--ds-color-starlight, #1f2328));', $css );
-	}
 }
