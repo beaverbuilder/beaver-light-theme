@@ -6,7 +6,7 @@
  * Registration is unconditional because Themer classes load lazily; the hooks
  * are inert without Themer and the wp-time handoff guards itself.
  *
- * @package Beaver_Light
+ * @package Beaver_Canvas
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Themer integration.
  */
-final class Beaver_Light_Themer {
+final class Beaver_Canvas_Themer {
 
 	/**
 	 * Wire Themer hooks.
@@ -50,7 +50,7 @@ final class Beaver_Light_Themer {
 	public static function register_part_hooks( $groups ): array {
 		$groups = is_array( $groups ) ? $groups : array();
 
-		foreach ( Beaver_Light_Hooks::map() as $label => $hooks ) {
+		foreach ( Beaver_Canvas_Hooks::map() as $label => $hooks ) {
 			$groups[] = array(
 				'label' => $label,
 				'hooks' => $hooks,
@@ -75,13 +75,13 @@ final class Beaver_Light_Themer {
 		$footer_ids = FLThemeBuilderLayoutData::get_current_page_footer_ids();
 
 		if ( ! empty( $header_ids ) ) {
-			remove_action( 'beaver_light_header', array( 'Beaver_Light_Chrome', 'render_header' ) );
-			add_action( 'beaver_light_header', 'FLThemeBuilderLayoutRenderer::render_header' );
+			remove_action( 'beaver_canvas_header', array( 'Beaver_Canvas_Chrome', 'render_header' ) );
+			add_action( 'beaver_canvas_header', 'FLThemeBuilderLayoutRenderer::render_header' );
 		}
 
 		if ( ! empty( $footer_ids ) ) {
-			remove_action( 'beaver_light_footer', array( 'Beaver_Light_Chrome', 'render_footer' ) );
-			add_action( 'beaver_light_footer', array( __CLASS__, 'render_themer_footer' ) );
+			remove_action( 'beaver_canvas_footer', array( 'Beaver_Canvas_Chrome', 'render_footer' ) );
+			add_action( 'beaver_canvas_footer', array( __CLASS__, 'render_themer_footer' ) );
 		}
 	}
 
@@ -92,8 +92,8 @@ final class Beaver_Light_Themer {
 	 * @return void
 	 */
 	public static function render_themer_footer(): void {
-		Beaver_Light_Hooks::fire( 'beaver_light_footer_open' );
+		Beaver_Canvas_Hooks::fire( 'beaver_canvas_footer_open' );
 		FLThemeBuilderLayoutRenderer::render_footer();
-		Beaver_Light_Hooks::fire( 'beaver_light_footer_close' );
+		Beaver_Canvas_Hooks::fire( 'beaver_canvas_footer_close' );
 	}
 }

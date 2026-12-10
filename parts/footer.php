@@ -2,23 +2,23 @@
 /**
  * Native footer: the copyright line and the footer menu. No widgets.
  *
- * @package Beaver_Light
+ * @package Beaver_Canvas
  */
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<footer class="blt-footer">
-	<div class="blt-container blt-footer__inner">
-		<p class="blt-copyright"><?php echo esc_html( Beaver_Light_Chrome::copyright() ); ?></p>
+<footer class="fl-canvas-footer">
+	<div class="fl-canvas-container fl-canvas-footer__inner">
+		<p class="fl-canvas-copyright"><?php echo esc_html( Beaver_Canvas_Chrome::copyright() ); ?></p>
 
 		<?php if ( has_nav_menu( 'footer' ) ) : ?>
-			<nav class="blt-footer-nav" aria-label="<?php esc_attr_e( 'Footer', 'beaver-light' ); ?>">
+			<nav class="fl-canvas-footer-nav" aria-label="<?php esc_attr_e( 'Footer', 'beaver-builder-canvas' ); ?>">
 				<?php
 				wp_nav_menu(
 					array(
 						'theme_location' => 'footer',
 						'container'      => false,
-						'menu_class'     => 'blt-footer-menu',
+						'menu_class'     => 'fl-canvas-footer-menu',
 						'depth'          => 1,
 						'fallback_cb'    => false,
 					)

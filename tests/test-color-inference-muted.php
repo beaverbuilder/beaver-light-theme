@@ -1,23 +1,23 @@
 <?php
 /**
- * Known muted names held to text contrast: Beaver_Light_Color_Inference::evaluate().
+ * Known muted names held to text contrast: Beaver_Canvas_Color_Inference::evaluate().
  *
  * Some design systems give --ds-color-muted to a background tone, so a known
  * muted name too faint on the surface is rejected rather than trusted.
  *
- * @package Beaver_Light
+ * @package Beaver_Canvas
  */
 
 /**
  * A faint known muted name is rejected; a legible or unmeasurable one is kept.
  */
-class Test_Color_Inference_Muted extends Beaver_Light_Test_Case {
+class Test_Color_Inference_Muted extends Beaver_Canvas_Test_Case {
 
 	/**
 	 * A known muted name below text contrast on the surface is rejected, and muted falls through when no color qualifies.
 	 */
 	public function test_faint_muted_name_is_rejected() {
-		$result = Beaver_Light_Color_Inference::evaluate(
+		$result = Beaver_Canvas_Color_Inference::evaluate(
 			array(
 				'--ds-color-surface' => '#ffffff',
 				'--ds-color-text'    => '#1f2328',
@@ -33,7 +33,7 @@ class Test_Color_Inference_Muted extends Beaver_Light_Test_Case {
 	 * A rejected muted name leaves the role open for a token picked by value.
 	 */
 	public function test_rejected_muted_is_inferred() {
-		$result = Beaver_Light_Color_Inference::evaluate(
+		$result = Beaver_Canvas_Color_Inference::evaluate(
 			array(
 				'--ds-color-surface' => '#ffffff',
 				'--ds-color-text'    => '#1f2328',
@@ -50,7 +50,7 @@ class Test_Color_Inference_Muted extends Beaver_Light_Test_Case {
 	 * A legible muted name after a faint one stays the match, so nothing is inferred over it.
 	 */
 	public function test_next_legible_muted_name_stays_matched() {
-		$result = Beaver_Light_Color_Inference::evaluate(
+		$result = Beaver_Canvas_Color_Inference::evaluate(
 			array(
 				'--ds-color-surface'    => '#ffffff',
 				'--ds-color-text'       => '#1f2328',
@@ -90,7 +90,7 @@ class Test_Color_Inference_Muted extends Beaver_Light_Test_Case {
 	 * @param array $tokens Tokens added to a white surface and dark text.
 	 */
 	public function test_muted_name_kept( array $tokens ) {
-		$result = Beaver_Light_Color_Inference::evaluate(
+		$result = Beaver_Canvas_Color_Inference::evaluate(
 			$tokens + array(
 				'--ds-color-surface' => '#ffffff',
 				'--ds-color-text'    => '#1f2328',
@@ -105,7 +105,7 @@ class Test_Color_Inference_Muted extends Beaver_Light_Test_Case {
 	 * A named surface still rejects a faint muted name when no text color passes, so nothing else is inferred.
 	 */
 	public function test_named_surface_rejects_without_text() {
-		$result = Beaver_Light_Color_Inference::evaluate(
+		$result = Beaver_Canvas_Color_Inference::evaluate(
 			array(
 				'--ds-color-surface' => '#ffffff',
 				'--ds-color-muted'   => '#e0e0e0',
@@ -121,7 +121,7 @@ class Test_Color_Inference_Muted extends Beaver_Light_Test_Case {
 	 * Both known muted names are rejected when both are faint.
 	 */
 	public function test_both_faint_muted_names_are_rejected() {
-		$result = Beaver_Light_Color_Inference::evaluate(
+		$result = Beaver_Canvas_Color_Inference::evaluate(
 			array(
 				'--ds-color-surface'    => '#ffffff',
 				'--ds-color-text'       => '#1f2328',

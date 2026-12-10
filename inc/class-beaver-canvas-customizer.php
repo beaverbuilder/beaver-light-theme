@@ -6,7 +6,7 @@
  * colors or fonts is pointed to the design system and Global Styles instead.
  * The section holds one display-only control and registers no settings.
  *
- * @package Beaver_Light
+ * @package Beaver_Canvas
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -14,12 +14,12 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Customizer signpost section.
  */
-final class Beaver_Light_Customizer {
+final class Beaver_Canvas_Customizer {
 
 	/**
 	 * The section and control id.
 	 */
-	const SECTION = 'beaver_light_styling';
+	const SECTION = 'beaver_canvas_styling';
 
 	/**
 	 * The design system plugin's admin page locator class.
@@ -55,17 +55,17 @@ final class Beaver_Light_Customizer {
 			return;
 		}
 
-		require_once BEAVER_LIGHT_DIR . '/inc/class-beaver-light-customize-pointer-control.php';
+		require_once BEAVER_CANVAS_DIR . '/inc/class-beaver-canvas-customize-pointer-control.php';
 
 		$wp_customize->add_section(
 			self::SECTION,
 			array(
-				'title'    => __( 'Colors and Fonts', 'beaver-light' ),
+				'title'    => __( 'Colors and Fonts', 'beaver-builder-canvas' ),
 				'priority' => 40,
 			)
 		);
 		$wp_customize->add_control(
-			new Beaver_Light_Customize_Pointer_Control(
+			new Beaver_Canvas_Customize_Pointer_Control(
 				$wp_customize,
 				self::SECTION,
 				array(
@@ -89,18 +89,18 @@ final class Beaver_Light_Customizer {
 
 		if ( self::has_design_system_page() ) {
 			$links[] = array(
-				'label' => __( 'Design Systems', 'beaver-light' ),
+				'label' => __( 'Design Systems', 'beaver-builder-canvas' ),
 				'url'   => call_user_func( array( self::DESIGN_SYSTEM_PAGE, 'page_url' ) ),
-				'where' => __( 'Colors, fonts and spacing for the whole site.', 'beaver-light' ),
+				'where' => __( 'Colors, fonts and spacing for the whole site.', 'beaver-builder-canvas' ),
 			);
 		}
 
 		// The constant, not the class: Beaver Builder Lite defines a Global Styles stand-in class without the feature.
 		if ( defined( 'FL_BUILDER_GLOBAL_STYLES_DIR' ) ) {
 			$links[] = array(
-				'label' => __( 'Global Styles', 'beaver-light' ),
+				'label' => __( 'Global Styles', 'beaver-builder-canvas' ),
 				'url'   => self::GLOBAL_STYLES_DOCS,
-				'where' => __( 'Open Beaver Builder on any page, then choose Tools, Global Styles.', 'beaver-light' ),
+				'where' => __( 'Open Beaver Builder on any page, then choose Tools, Global Styles.', 'beaver-builder-canvas' ),
 			);
 		}
 
@@ -114,7 +114,7 @@ final class Beaver_Light_Customizer {
 	 * @return bool
 	 */
 	private static function has_design_system_page(): bool {
-		return class_exists( Beaver_Light_Design_System::POST_TYPE )
+		return class_exists( Beaver_Canvas_Design_System::POST_TYPE )
 			&& method_exists( self::DESIGN_SYSTEM_PAGE, 'page_url' );
 	}
 }

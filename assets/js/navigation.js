@@ -7,9 +7,9 @@
  * instead (WCAG 1.4.13) until both focus and the pointer have left its item.
  */
 ( function () {
-	var toggle = document.querySelector( '.blt-nav-toggle' );
-	var nav = document.getElementById( 'blt-nav' );
-	var parentItem = '.blt-menu > .menu-item-has-children';
+	var toggle = document.querySelector( '.fl-canvas-nav-toggle' );
+	var nav = document.getElementById( 'fl-canvas-nav' );
+	var parentItem = '.fl-canvas-menu > .menu-item-has-children';
 
 	if ( ! toggle || ! nav ) {
 		return;

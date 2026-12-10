@@ -2,9 +2,9 @@
 /**
  * Document open: head, page frame, header slot, main content open.
  *
- * Hook order here is API; see Beaver_Light_Hooks::map().
+ * Hook order here is API; see Beaver_Canvas_Hooks::map().
  *
- * @package Beaver_Light
+ * @package Beaver_Canvas
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -17,19 +17,19 @@ defined( 'ABSPATH' ) || exit;
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-<a class="blt-skip-link screen-reader-text" href="#blt-content"><?php esc_html_e( 'Skip to content', 'beaver-light' ); ?></a>
-<div class="blt-page">
-	<?php Beaver_Light_Hooks::fire( 'beaver_light_page_open' ); ?>
+<a class="fl-canvas-skip-link screen-reader-text" href="#fl-canvas-content"><?php esc_html_e( 'Skip to content', 'beaver-builder-canvas' ); ?></a>
+<div class="fl-canvas-page">
+	<?php Beaver_Canvas_Hooks::fire( 'beaver_canvas_page_open' ); ?>
 
-	<?php if ( Beaver_Light_Chrome::show_header_footer() ) : ?>
-		<?php Beaver_Light_Hooks::fire( 'beaver_light_header_before' ); ?>
+	<?php if ( Beaver_Canvas_Chrome::show_header_footer() ) : ?>
+		<?php Beaver_Canvas_Hooks::fire( 'beaver_canvas_header_before' ); ?>
 		<?php
 		// Native header renders here; Themer swaps the callback when a header layout applies.
-		do_action( 'beaver_light_header' );
+		do_action( 'beaver_canvas_header' );
 		?>
-		<?php Beaver_Light_Hooks::fire( 'beaver_light_header_after' ); ?>
+		<?php Beaver_Canvas_Hooks::fire( 'beaver_canvas_header_after' ); ?>
 	<?php endif; ?>
 
-	<?php Beaver_Light_Hooks::fire( 'beaver_light_content_before' ); ?>
-	<main id="blt-content" class="blt-content <?php echo esc_attr( Beaver_Light_Design_System::page_class() ); ?>">
-		<?php Beaver_Light_Hooks::fire( 'beaver_light_content_open' ); ?>
+	<?php Beaver_Canvas_Hooks::fire( 'beaver_canvas_content_before' ); ?>
+	<main id="fl-canvas-content" class="fl-canvas-content <?php echo esc_attr( Beaver_Canvas_Design_System::page_class() ); ?>">
+		<?php Beaver_Canvas_Hooks::fire( 'beaver_canvas_content_open' ); ?>

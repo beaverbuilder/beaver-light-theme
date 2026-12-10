@@ -2,7 +2,7 @@
 /**
  * Smoke test: the theme activates and functions.php loads.
  *
- * @package Beaver_Light
+ * @package Beaver_Canvas
  */
 
 /**
@@ -29,14 +29,14 @@ class Test_Theme_Loads extends WP_UnitTestCase {
 	 * functions.php defined the version constant.
 	 */
 	public function test_version_constant_is_defined() {
-		$this->assertTrue( defined( 'BEAVER_LIGHT_VERSION' ) );
-		$this->assertNotSame( '', BEAVER_LIGHT_VERSION );
+		$this->assertTrue( defined( 'BEAVER_CANVAS_VERSION' ) );
+		$this->assertNotSame( '', BEAVER_CANVAS_VERSION );
 	}
 
 	/**
 	 * The text domain is the locked slug, whatever the checkout's folder is named.
 	 */
 	public function test_text_domain_is_locked_slug() {
-		$this->assertSame( 'beaver-light', wp_get_theme()->get( 'TextDomain' ) );
+		$this->assertSame( 'beaver-builder-canvas', wp_get_theme()->get( 'TextDomain' ) );
 	}
 }

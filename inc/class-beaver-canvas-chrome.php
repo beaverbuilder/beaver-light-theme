@@ -2,10 +2,10 @@
 /**
  * The native header and footer, and the page-shape helpers templates share.
  *
- * Both render through removable actions (beaver_light_header, beaver_light_footer) so Themer
- * layouts can replace them; see Beaver_Light_Themer::setup_headers_and_footers().
+ * Both render through removable actions (beaver_canvas_header, beaver_canvas_footer) so Themer
+ * layouts can replace them; see Beaver_Canvas_Themer::setup_headers_and_footers().
  *
- * @package Beaver_Light
+ * @package Beaver_Canvas
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Header, footer and page-shape helpers.
  */
-final class Beaver_Light_Chrome {
+final class Beaver_Canvas_Chrome {
 
 	/**
 	 * Wire the native header/footer renderers and body classes.
@@ -22,8 +22,8 @@ final class Beaver_Light_Chrome {
 	 * @return void
 	 */
 	public static function init(): void {
-		add_action( 'beaver_light_header', array( __CLASS__, 'render_header' ) );
-		add_action( 'beaver_light_footer', array( __CLASS__, 'render_footer' ) );
+		add_action( 'beaver_canvas_header', array( __CLASS__, 'render_header' ) );
+		add_action( 'beaver_canvas_footer', array( __CLASS__, 'render_footer' ) );
 		add_filter( 'body_class', array( __CLASS__, 'body_class' ) );
 	}
 
@@ -41,7 +41,7 @@ final class Beaver_Light_Chrome {
 		 *
 		 * @param bool $show Default true, false on the No Header/Footer template.
 		 */
-		return (bool) apply_filters( 'beaver_light_header_footer', ! $is_bare_template );
+		return (bool) apply_filters( 'beaver_canvas_header_footer', ! $is_bare_template );
 	}
 
 	/**
@@ -73,9 +73,9 @@ final class Beaver_Light_Chrome {
 	 * @return void
 	 */
 	public static function render_footer(): void {
-		Beaver_Light_Hooks::fire( 'beaver_light_footer_open' );
+		Beaver_Canvas_Hooks::fire( 'beaver_canvas_footer_open' );
 		get_template_part( 'parts/footer' );
-		Beaver_Light_Hooks::fire( 'beaver_light_footer_close' );
+		Beaver_Canvas_Hooks::fire( 'beaver_canvas_footer_close' );
 	}
 
 	/**
@@ -87,7 +87,7 @@ final class Beaver_Light_Chrome {
 	public static function copyright(): string {
 		$default = sprintf(
 			/* translators: 1: current year, 2: site name. */
-			__( '© %1$s %2$s', 'beaver-light' ),
+			__( '© %1$s %2$s', 'beaver-builder-canvas' ),
 			wp_date( 'Y' ),
 			get_bloginfo( 'name' )
 		);
@@ -97,7 +97,7 @@ final class Beaver_Light_Chrome {
 		 *
 		 * @param string $text Default "© {year} {site name}".
 		 */
-		return (string) apply_filters( 'beaver_light_footer_copyright', $default );
+		return (string) apply_filters( 'beaver_canvas_footer_copyright', $default );
 	}
 
 	/**
@@ -109,11 +109,11 @@ final class Beaver_Light_Chrome {
 	 */
 	public static function body_class( array $classes ): array {
 		if ( self::is_builder_page() ) {
-			$classes[] = 'blt-builder-page';
+			$classes[] = 'fl-canvas-builder-page';
 		}
 
 		if ( ! self::show_header_footer() ) {
-			$classes[] = 'blt-no-header-footer';
+			$classes[] = 'fl-canvas-no-header-footer';
 		}
 
 		return $classes;
