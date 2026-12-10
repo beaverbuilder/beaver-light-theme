@@ -21,6 +21,7 @@ require BEAVER_CANVAS_DIR . '/inc/template-tags.php';
 require BEAVER_CANVAS_DIR . '/inc/class-beaver-canvas-hooks.php';
 require BEAVER_CANVAS_DIR . '/inc/class-beaver-canvas-compat-fl.php';
 require BEAVER_CANVAS_DIR . '/inc/class-beaver-canvas-themer.php';
+require BEAVER_CANVAS_DIR . '/inc/class-beaver-canvas-themer-part-positions.php';
 require BEAVER_CANVAS_DIR . '/inc/class-beaver-canvas-chrome.php';
 require BEAVER_CANVAS_DIR . '/inc/class-beaver-canvas-global-styles.php';
 require BEAVER_CANVAS_DIR . '/inc/class-beaver-canvas-design-system.php';
@@ -35,6 +36,7 @@ require BEAVER_CANVAS_DIR . '/inc/class-beaver-canvas-customizer.php';
 
 Beaver_Canvas_Compat_FL::init();
 Beaver_Canvas_Themer::init();
+Beaver_Canvas_Themer_Part_Positions::init();
 Beaver_Canvas_Chrome::init();
 Beaver_Canvas_Design_System::init();
 Beaver_Canvas_Styles::init();
