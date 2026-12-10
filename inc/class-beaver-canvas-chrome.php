@@ -67,15 +67,13 @@ final class Beaver_Canvas_Chrome {
 	}
 
 	/**
-	 * Render the native footer part inside the footer open/close positions.
+	 * Render the native footer part, which fires the footer open/close positions inside its <footer>.
 	 *
 	 * @since 0.1.0
 	 * @return void
 	 */
 	public static function render_footer(): void {
-		Beaver_Canvas_Hooks::fire( 'beaver_canvas_footer_open' );
 		get_template_part( 'parts/footer' );
-		Beaver_Canvas_Hooks::fire( 'beaver_canvas_footer_close' );
 	}
 
 	/**
