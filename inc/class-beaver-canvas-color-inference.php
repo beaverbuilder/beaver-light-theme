@@ -2,14 +2,14 @@
 /**
  * Hybrid color role matching for the site default design system.
  *
- * Known token names are tried first, in CSS, by Beaver_Light_Styles::roles(). For each
+ * Known token names are tried first, in CSS, by Beaver_Canvas_Styles::roles(). For each
  * color role none of them matches, this picks a token from the values and
  * returns its name, so the bridge stays a pure var() chain and scoped
  * overrides still apply. It also reports the known muted names too faint to
  * read, for the bridge to leave out. The result is cached per design system
  * revision.
  *
- * @package Beaver_Light
+ * @package Beaver_Canvas
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Inferred color roles, cached.
  */
-final class Beaver_Light_Color_Inference {
+final class Beaver_Canvas_Color_Inference {
 
 	/**
 	 * Bump when the rules change, so cached results are recomputed.
@@ -27,7 +27,7 @@ final class Beaver_Light_Color_Inference {
 	/**
 	 * Option holding the cache key, the inferred roles and the rejected muted names.
 	 */
-	const OPTION = 'beaver_light_color_roles';
+	const OPTION = 'beaver_canvas_color_roles';
 
 	/**
 	 * Request cache: the inferred roles and the rejected muted names.
@@ -67,10 +67,10 @@ final class Beaver_Light_Color_Inference {
 			return self::$result;
 		}
 
-		$post = Beaver_Light_Design_System::default_post();
+		$post = Beaver_Canvas_Design_System::default_post();
 
 		if ( null === $post ) {
-			self::$result = Beaver_Light_Color_Rules::NONE;
+			self::$result = Beaver_Canvas_Color_Rules::NONE;
 			return self::$result;
 		}
 
@@ -78,11 +78,11 @@ final class Beaver_Light_Color_Inference {
 		$stored = get_option( self::OPTION );
 
 		if ( is_array( $stored ) && ( $stored['key'] ?? '' ) === $key && is_array( $stored['roles'] ?? null ) && is_array( $stored['rejected'] ?? null ) ) {
-			self::$result = array_intersect_key( $stored, Beaver_Light_Color_Rules::NONE );
+			self::$result = array_intersect_key( $stored, Beaver_Canvas_Color_Rules::NONE );
 			return self::$result;
 		}
 
-		self::$result = self::evaluate( Beaver_Light_Design_Tokens::tokens( $post ) );
+		self::$result = self::evaluate( Beaver_Canvas_Design_Tokens::tokens( $post ) );
 		update_option( self::OPTION, array( 'key' => $key ) + self::$result );
 
 		return self::$result;
@@ -96,7 +96,7 @@ final class Beaver_Light_Color_Inference {
 	 * @return string
 	 */
 	public static function cache_key( WP_Post $post ): string {
-		$names = substr( md5( (string) wp_json_encode( array_column( Beaver_Light_Styles::roles(), 0 ) ) ), 0, 8 );
+		$names = substr( md5( (string) wp_json_encode( array_column( Beaver_Canvas_Styles::roles(), 0 ) ) ), 0, 8 );
 
 		return sprintf( '%d:%s:%d:%s', $post->ID, $post->post_modified_gmt, self::VERSION, $names );
 	}
@@ -120,11 +120,11 @@ final class Beaver_Light_Color_Inference {
 	 * @return array{roles: array, rejected: string[]} Role => token name for inferred roles; the rejected muted names.
 	 */
 	public static function evaluate( array $tokens ): array {
-		$colors = Beaver_Light_Design_Tokens::colors( $tokens );
+		$colors = Beaver_Canvas_Design_Tokens::colors( $tokens );
 		$names  = array_keys( $colors );
-		$rules  = new Beaver_Light_Color_Rules( array_filter( $colors ), self::seeds( $names ) );
+		$rules  = new Beaver_Canvas_Color_Rules( array_filter( $colors ), self::seeds( $names ) );
 
-		return $rules->infer( array_values( array_intersect( Beaver_Light_Styles::roles()['muted'][0], $names ) ) );
+		return $rules->infer( array_values( array_intersect( Beaver_Canvas_Styles::roles()['muted'][0], $names ) ) );
 	}
 
 	/**
@@ -137,7 +137,7 @@ final class Beaver_Light_Color_Inference {
 	public static function seeds( array $names ): array {
 		$seeds = array();
 
-		foreach ( Beaver_Light_Styles::roles() as $role => $def ) {
+		foreach ( Beaver_Canvas_Styles::roles() as $role => $def ) {
 			$matched = array_values( array_intersect( $def[0], $names ) );
 
 			if ( isset( $matched[0] ) ) {

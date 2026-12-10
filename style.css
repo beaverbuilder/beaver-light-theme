@@ -1,15 +1,15 @@
 /*
-Theme Name: Beaver Light
+Theme Name: Beaver Builder Canvas
 Description: A lightweight theme built for Beaver Builder. It looks finished out of the box, then steps aside for your design system and Global Styles, in that order of priority, so nothing needs undoing. Themer-ready, no settings panels, no frameworks, no jQuery, no build step.
 Author: The Beaver Builder Team
 Author URI: https://www.wpbeaverbuilder.com/
 Version: 0.2.0-demo
 Requires at least: 6.6
-Tested up to: 6.9
+Tested up to: 7.1
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
-Text Domain: beaver-light
+Text Domain: beaver-builder-canvas
 Tags: blog, one-column, custom-logo, custom-menu, editor-style, featured-images, threaded-comments, translation-ready, wide-blocks
 
 Styles are enqueued from assets/css; this file is the theme header only.

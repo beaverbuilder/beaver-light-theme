@@ -7,7 +7,7 @@
  *
  * Usage: php check-metadata.php <theme-dir> [--tag=v1.2.3]
  *
- * @package Beaver_Light
+ * @package Beaver_Canvas
  */
 
 if ( PHP_SAPI !== 'cli' ) {
@@ -21,7 +21,7 @@ if ( PHP_SAPI !== 'cli' ) {
  * @param string $label    Header label, such as "Stable tag".
  * @return string|null
  */
-function beaver_light_meta_header( string $contents, string $label ): ?string {
+function beaver_canvas_meta_header( string $contents, string $label ): ?string {
 	$pattern = '/^[ \t\/*#@]*' . preg_quote( $label, '/' ) . ':[ \t]*(.*?)[ \t]*$/mi';
 	return preg_match( $pattern, $contents, $match ) ? $match[1] : null;
 }
@@ -32,7 +32,7 @@ function beaver_light_meta_header( string $contents, string $label ): ?string {
  * @param string $contents functions.php contents.
  * @return string[]
  */
-function beaver_light_meta_version_constants( string $contents ): array {
+function beaver_canvas_meta_version_constants( string $contents ): array {
 	$pattern = '/define\(\s*[\'"][A-Z0-9_]*_VERSION[\'"]\s*,\s*[\'"]([^\'"]*)[\'"]\s*\)/';
 	preg_match_all( $pattern, $contents, $matches );
 	return $matches[1];
@@ -45,7 +45,7 @@ function beaver_light_meta_version_constants( string $contents ): array {
  * @param string[] $values Values keyed by where they were read.
  * @return string[] Error messages, empty when the values agree.
  */
-function beaver_light_meta_compare( string $field, array $values ): array {
+function beaver_canvas_meta_compare( string $field, array $values ): array {
 	if ( count( array_unique( $values ) ) <= 1 ) {
 		return array();
 	}
@@ -64,8 +64,8 @@ function beaver_light_meta_compare( string $field, array $values ): array {
  * @param string $funcs  functions.php contents.
  * @return string[] Error messages.
  */
-function beaver_light_meta_version_errors( string $style, string $readme, string $funcs ): array {
-	$consts = beaver_light_meta_version_constants( $funcs );
+function beaver_canvas_meta_version_errors( string $style, string $readme, string $funcs ): array {
+	$consts = beaver_canvas_meta_version_constants( $funcs );
 	$errors = array();
 
 	if ( 1 !== count( $consts ) ) {
@@ -73,11 +73,11 @@ function beaver_light_meta_version_errors( string $style, string $readme, string
 	}
 	return array_merge(
 		$errors,
-		beaver_light_meta_compare(
+		beaver_canvas_meta_compare(
 			'Version',
 			array(
-				'style.css Version'     => (string) beaver_light_meta_header( $style, 'Version' ),
-				'readme.txt Stable tag' => (string) beaver_light_meta_header( $readme, 'Stable tag' ),
+				'style.css Version'     => (string) beaver_canvas_meta_header( $style, 'Version' ),
+				'readme.txt Stable tag' => (string) beaver_canvas_meta_header( $readme, 'Stable tag' ),
 				'functions.php'         => (string) ( $consts[0] ?? '' ),
 			)
 		)
@@ -91,16 +91,16 @@ function beaver_light_meta_version_errors( string $style, string $readme, string
  * @param string $readme readme.txt contents.
  * @return string[] Error messages.
  */
-function beaver_light_meta_requirement_errors( string $style, string $readme ): array {
+function beaver_canvas_meta_requirement_errors( string $style, string $readme ): array {
 	$errors = array();
 	foreach ( array( 'Requires at least', 'Requires PHP', 'Tested up to' ) as $label ) {
 		$errors = array_merge(
 			$errors,
-			beaver_light_meta_compare(
+			beaver_canvas_meta_compare(
 				$label,
 				array(
-					'style.css'  => (string) beaver_light_meta_header( $style, $label ),
-					'readme.txt' => (string) beaver_light_meta_header( $readme, $label ),
+					'style.css'  => (string) beaver_canvas_meta_header( $style, $label ),
+					'readme.txt' => (string) beaver_canvas_meta_header( $readme, $label ),
 				)
 			)
 		);
@@ -115,16 +115,16 @@ function beaver_light_meta_requirement_errors( string $style, string $readme ): 
  * @param string|null $tag Release tag to match against Version, or null.
  * @return string[] Error messages.
  */
-function beaver_light_meta_check( string $dir, ?string $tag ): array {
+function beaver_canvas_meta_check( string $dir, ?string $tag ): array {
 	$style   = (string) file_get_contents( $dir . '/style.css' );
 	$readme  = (string) file_get_contents( $dir . '/readme.txt' );
 	$funcs   = (string) file_get_contents( $dir . '/functions.php' );
-	$version = (string) beaver_light_meta_header( $style, 'Version' );
-	$domain  = (string) beaver_light_meta_header( $style, 'Text Domain' );
+	$version = (string) beaver_canvas_meta_header( $style, 'Version' );
+	$domain  = (string) beaver_canvas_meta_header( $style, 'Text Domain' );
 
 	$errors = array_merge(
-		beaver_light_meta_version_errors( $style, $readme, $funcs ),
-		beaver_light_meta_requirement_errors( $style, $readme )
+		beaver_canvas_meta_version_errors( $style, $readme, $funcs ),
+		beaver_canvas_meta_requirement_errors( $style, $readme )
 	);
 	if ( basename( $dir ) !== $domain ) {
 		$errors[] = 'directory name "' . basename( $dir ) . '" differs from Text Domain "' . $domain . '"';
@@ -135,25 +135,25 @@ function beaver_light_meta_check( string $dir, ?string $tag ): array {
 	return $errors;
 }
 
-$beaver_light_dir = null;
-$beaver_light_tag = null;
-foreach ( array_slice( $argv, 1 ) as $beaver_light_arg ) {
-	if ( 0 === strpos( $beaver_light_arg, '--tag=' ) ) {
-		$beaver_light_tag = substr( $beaver_light_arg, 6 );
+$beaver_canvas_dir = null;
+$beaver_canvas_tag = null;
+foreach ( array_slice( $argv, 1 ) as $beaver_canvas_arg ) {
+	if ( 0 === strpos( $beaver_canvas_arg, '--tag=' ) ) {
+		$beaver_canvas_tag = substr( $beaver_canvas_arg, 6 );
 	} else {
-		$beaver_light_dir = rtrim( $beaver_light_arg, '/' );
+		$beaver_canvas_dir = rtrim( $beaver_canvas_arg, '/' );
 	}
 }
-if ( null === $beaver_light_dir || ! is_dir( $beaver_light_dir ) ) {
+if ( null === $beaver_canvas_dir || ! is_dir( $beaver_canvas_dir ) ) {
 	fwrite( STDERR, "Usage: php check-metadata.php <theme-dir> [--tag=v1.2.3]\n" );
 	exit( 2 );
 }
 
-$beaver_light_errors = beaver_light_meta_check( $beaver_light_dir, $beaver_light_tag );
-foreach ( $beaver_light_errors as $beaver_light_error ) {
-	fwrite( STDERR, 'check-metadata: ' . $beaver_light_error . "\n" );
+$beaver_canvas_errors = beaver_canvas_meta_check( $beaver_canvas_dir, $beaver_canvas_tag );
+foreach ( $beaver_canvas_errors as $beaver_canvas_error ) {
+	fwrite( STDERR, 'check-metadata: ' . $beaver_canvas_error . "\n" );
 }
-if ( $beaver_light_errors ) {
+if ( $beaver_canvas_errors ) {
 	exit( 1 );
 }
 echo "check-metadata: ok\n";

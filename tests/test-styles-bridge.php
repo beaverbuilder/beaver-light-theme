@@ -1,8 +1,8 @@
 <?php
 /**
- * The styling chain: Beaver_Light_Styles::bridge_css().
+ * The styling chain: Beaver_Canvas_Styles::bridge_css().
  *
- * @package Beaver_Light
+ * @package Beaver_Canvas
  */
 
 use FL\DesignSystem\DesignSystem\DesignSystemPostType;
@@ -10,44 +10,44 @@ use FL\DesignSystem\DesignSystem\DesignSystemPostType;
 /**
  * Each role resolves design system token, then Global Styles, then the theme default.
  */
-class Test_Styles_Bridge extends Beaver_Light_Test_Case {
+class Test_Styles_Bridge extends Beaver_Canvas_Test_Case {
 
 	/**
 	 * With no sources, every role falls back to its theme default inside its token chain.
 	 */
 	public function test_no_sources_prints_defaults() {
-		$css = Beaver_Light_Styles::bridge_css();
+		$css = Beaver_Canvas_Styles::bridge_css();
 
 		$this->assertStringStartsWith( ':root{', $css );
 		$this->assertStringEndsWith( '}', $css );
-		$this->assertStringContainsString( '--blt-surface: var(--ds-color-surface, var(--ds-color-ground, #ffffff));', $css );
-		$this->assertStringContainsString( '--blt-text: var(--ds-color-text, #1f2328);', $css );
-		$this->assertStringContainsString( '--blt-radius: var(--ds-radius-md, var(--ds-radius-sm, 4px));', $css );
-		$this->assertStringContainsString( '--blt-site-width: 1100px;', $css );
-		$this->assertStringContainsString( '--blt-gutter: 20px;', $css );
+		$this->assertStringContainsString( '--fl-canvas-surface: var(--ds-color-surface, var(--ds-color-ground, #ffffff));', $css );
+		$this->assertStringContainsString( '--fl-canvas-text: var(--ds-color-text, #1f2328);', $css );
+		$this->assertStringContainsString( '--fl-canvas-radius: var(--ds-radius-md, var(--ds-radius-sm, 4px));', $css );
+		$this->assertStringContainsString( '--fl-canvas-site-width: 1100px;', $css );
+		$this->assertStringContainsString( '--fl-canvas-gutter: 20px;', $css );
 	}
 
 	/**
 	 * Every role gets exactly one declaration, plus the two widths.
 	 */
 	public function test_one_declaration_per_role() {
-		$css = Beaver_Light_Styles::bridge_css();
+		$css = Beaver_Canvas_Styles::bridge_css();
 
-		foreach ( array_keys( Beaver_Light_Styles::roles() ) as $role ) {
-			$this->assertSame( 1, substr_count( $css, "--blt-{$role}:" ), $role );
+		foreach ( array_keys( Beaver_Canvas_Styles::roles() ) as $role ) {
+			$this->assertSame( 1, substr_count( $css, "--fl-canvas-{$role}:" ), $role );
 		}
 
-		$this->assertSame( count( Beaver_Light_Styles::roles() ) + 2, substr_count( $css, '--blt-' ) );
+		$this->assertSame( count( Beaver_Canvas_Styles::roles() ) + 2, substr_count( $css, '--fl-canvas-' ) );
 	}
 
 	/**
 	 * Design system tokens nest in listed order, so the first token a kit defines wins.
 	 */
 	public function test_design_system_tokens_nest_in_order() {
-		$css = Beaver_Light_Styles::bridge_css();
+		$css = Beaver_Canvas_Styles::bridge_css();
 
 		$this->assertStringContainsString(
-			'--blt-heading: var(--ds-color-heading, var(--ds-color-ink-deep, var(--ds-color-ink, var(--ds-color-text, #1f2328))));',
+			'--fl-canvas-heading: var(--ds-color-heading, var(--ds-color-ink-deep, var(--ds-color-ink, var(--ds-color-text, #1f2328))));',
 			$css
 		);
 	}
@@ -61,15 +61,15 @@ class Test_Styles_Bridge extends Beaver_Light_Test_Case {
 			'h_color'    => 'rgb(1, 2, 3)',
 		);
 
-		$css = Beaver_Light_Styles::bridge_css();
+		$css = Beaver_Canvas_Styles::bridge_css();
 
-		$this->assertStringContainsString( '--blt-text: var(--ds-color-text, #ff0000);', $css );
+		$this->assertStringContainsString( '--fl-canvas-text: var(--ds-color-text, #ff0000);', $css );
 		$this->assertStringContainsString(
-			'--blt-heading: var(--ds-color-heading, var(--ds-color-ink-deep, var(--ds-color-ink, var(--ds-color-text, rgb(1, 2, 3)))));',
+			'--fl-canvas-heading: var(--ds-color-heading, var(--ds-color-ink-deep, var(--ds-color-ink, var(--ds-color-text, rgb(1, 2, 3)))));',
 			$css
 		);
-		$this->assertStringContainsString( '--blt-muted: var(--ds-color-text-muted, var(--ds-color-muted, #59606b));', $css );
-		$this->assertStringContainsString( '--blt-line: var(--ds-color-border, var(--ds-color-line, #e3e5e8));', $css );
+		$this->assertStringContainsString( '--fl-canvas-muted: var(--ds-color-text-muted, var(--ds-color-muted, #59606b));', $css );
+		$this->assertStringContainsString( '--fl-canvas-line: var(--ds-color-border, var(--ds-color-line, #e3e5e8));', $css );
 	}
 
 	/**
@@ -100,10 +100,10 @@ class Test_Styles_Bridge extends Beaver_Light_Test_Case {
 	public function test_color_field_feeds_its_roles( string $field, array $roles ) {
 		FLBuilderGlobalStyles::$settings = (object) array( $field => 'abcdef' );
 
-		$css = Beaver_Light_Styles::bridge_css();
+		$css = Beaver_Canvas_Styles::bridge_css();
 
 		foreach ( $roles as $role ) {
-			$this->assertMatchesRegularExpression( "/--blt-{$role}: (var\\(--ds-[a-z-]+, )+#abcdef\\)+;/", $css, $role );
+			$this->assertMatchesRegularExpression( "/--fl-canvas-{$role}: (var\\(--ds-[a-z-]+, )+#abcdef\\)+;/", $css, $role );
 		}
 
 		$this->assertSame( count( $roles ), substr_count( $css, '#abcdef' ) );
@@ -118,10 +118,10 @@ class Test_Styles_Bridge extends Beaver_Light_Test_Case {
 			'button_background' => '00ff00',
 		);
 
-		$css = Beaver_Light_Styles::bridge_css();
+		$css = Beaver_Canvas_Styles::bridge_css();
 
-		$this->assertStringContainsString( '--blt-link: var(--ds-color-primary, var(--ds-color-accent, #0000ff));', $css );
-		$this->assertStringContainsString( '--blt-primary: var(--ds-color-primary, var(--ds-color-accent, #00ff00));', $css );
+		$this->assertStringContainsString( '--fl-canvas-link: var(--ds-color-primary, var(--ds-color-accent, #0000ff));', $css );
+		$this->assertStringContainsString( '--fl-canvas-primary: var(--ds-color-primary, var(--ds-color-accent, #00ff00));', $css );
 	}
 
 	/**
@@ -142,12 +142,12 @@ class Test_Styles_Bridge extends Beaver_Light_Test_Case {
 			),
 		);
 
-		$css = Beaver_Light_Styles::bridge_css();
+		$css = Beaver_Canvas_Styles::bridge_css();
 
-		$this->assertStringContainsString( '--blt-font-body: var(--ds-font-body, "Open Sans", sans-serif);', $css );
-		$this->assertStringContainsString( '--blt-font-size: var(--ds-text-base, 18px);', $css );
-		$this->assertStringContainsString( '--blt-font-heading: var(--ds-font-heading, var(--ds-font-display, inherit));', $css );
-		$this->assertStringContainsString( '--blt-heading-weight: var(--ds-weight-bold, var(--ds-weight-semibold, 600));', $css );
+		$this->assertStringContainsString( '--fl-canvas-font-body: var(--ds-font-body, "Open Sans", sans-serif);', $css );
+		$this->assertStringContainsString( '--fl-canvas-font-size: var(--ds-text-base, 18px);', $css );
+		$this->assertStringContainsString( '--fl-canvas-font-heading: var(--ds-font-heading, var(--ds-font-display, inherit));', $css );
+		$this->assertStringContainsString( '--fl-canvas-heading-weight: var(--ds-weight-bold, var(--ds-weight-semibold, 600));', $css );
 	}
 
 	/**
@@ -162,12 +162,12 @@ class Test_Styles_Bridge extends Beaver_Light_Test_Case {
 			),
 		);
 
-		$css = Beaver_Light_Styles::bridge_css();
+		$css = Beaver_Canvas_Styles::bridge_css();
 
-		$this->assertStringContainsString( '--blt-font-heading: var(--ds-font-heading, var(--ds-font-display, Georgia, sans-serif));', $css );
-		$this->assertStringContainsString( '--blt-heading-weight: var(--ds-weight-bold, var(--ds-weight-semibold, 700));', $css );
-		$this->assertStringContainsString( '--blt-font-size: var(--ds-text-base, 17px);', $css );
-		$this->assertStringContainsString( '--blt-font-body: var(--ds-font-body, system-ui,', $css );
+		$this->assertStringContainsString( '--fl-canvas-font-heading: var(--ds-font-heading, var(--ds-font-display, Georgia, sans-serif));', $css );
+		$this->assertStringContainsString( '--fl-canvas-heading-weight: var(--ds-weight-bold, var(--ds-weight-semibold, 700));', $css );
+		$this->assertStringContainsString( '--fl-canvas-font-size: var(--ds-text-base, 17px);', $css );
+		$this->assertStringContainsString( '--fl-canvas-font-body: var(--ds-font-body, system-ui,', $css );
 	}
 
 	/**
@@ -180,10 +180,10 @@ class Test_Styles_Bridge extends Beaver_Light_Test_Case {
 			'module_margins_left' => '16',
 		);
 
-		$css = Beaver_Light_Styles::bridge_css();
+		$css = Beaver_Canvas_Styles::bridge_css();
 
-		$this->assertStringContainsString( '--blt-site-width: 1280px;', $css );
-		$this->assertStringContainsString( '--blt-gutter: 40px;', $css );
+		$this->assertStringContainsString( '--fl-canvas-site-width: 1280px;', $css );
+		$this->assertStringContainsString( '--fl-canvas-gutter: 40px;', $css );
 	}
 
 	/**
@@ -196,11 +196,11 @@ class Test_Styles_Bridge extends Beaver_Light_Test_Case {
 			'--ds-color-paper' => '#ffffff',
 		);
 
-		$css = Beaver_Light_Styles::bridge_css();
+		$css = Beaver_Canvas_Styles::bridge_css();
 
-		$this->assertStringContainsString( '--blt-surface: var(--ds-color-surface, var(--ds-color-ground, var(--ds-color-paper, #ffffff)));', $css );
-		$this->assertStringContainsString( '--blt-text: var(--ds-color-text, #1f2328);', $css );
-		$this->assertStringContainsString( '--blt-on-primary: var(--ds-color-on-primary, var(--ds-color-on-accent, #ffffff));', $css );
+		$this->assertStringContainsString( '--fl-canvas-surface: var(--ds-color-surface, var(--ds-color-ground, var(--ds-color-paper, #ffffff)));', $css );
+		$this->assertStringContainsString( '--fl-canvas-text: var(--ds-color-text, #1f2328);', $css );
+		$this->assertStringContainsString( '--fl-canvas-on-primary: var(--ds-color-on-primary, var(--ds-color-on-accent, #ffffff));', $css );
 	}
 
 	/**
@@ -214,10 +214,10 @@ class Test_Styles_Bridge extends Beaver_Light_Test_Case {
 			'--ds-color-muted'   => '#e0e0e0',
 		);
 
-		$css = Beaver_Light_Styles::bridge_css();
+		$css = Beaver_Canvas_Styles::bridge_css();
 
-		$this->assertStringContainsString( '--blt-muted: var(--ds-color-text-muted, #59606b);', $css );
-		$this->assertStringContainsString( '--blt-text: var(--ds-color-text, #1f2328);', $css );
+		$this->assertStringContainsString( '--fl-canvas-muted: var(--ds-color-text-muted, #59606b);', $css );
+		$this->assertStringContainsString( '--fl-canvas-text: var(--ds-color-text, #1f2328);', $css );
 	}
 
 	/**
@@ -232,7 +232,7 @@ class Test_Styles_Bridge extends Beaver_Light_Test_Case {
 			'--ds-color-slate'   => '#59606b',
 		);
 
-		$this->assertStringContainsString( '--blt-muted: var(--ds-color-text-muted, var(--ds-color-slate, #59606b));', Beaver_Light_Styles::bridge_css() );
+		$this->assertStringContainsString( '--fl-canvas-muted: var(--ds-color-text-muted, var(--ds-color-slate, #59606b));', Beaver_Canvas_Styles::bridge_css() );
 	}
 
 	/**
@@ -242,15 +242,15 @@ class Test_Styles_Bridge extends Beaver_Light_Test_Case {
 		$post = self::factory()->post->create_and_get();
 		self::set_default_design_system( $post );
 		update_option(
-			'beaver_light_color_roles',
+			'beaver_canvas_color_roles',
 			array(
-				'key'      => Beaver_Light_Color_Inference::cache_key( $post ),
+				'key'      => Beaver_Canvas_Color_Inference::cache_key( $post ),
 				'roles'    => array(),
 				'rejected' => array( 'color-text-muted' ),
 			)
 		);
 
-		$this->assertStringContainsString( '--blt-muted: var(--ds-color-muted, #59606b);', Beaver_Light_Styles::bridge_css() );
+		$this->assertStringContainsString( '--fl-canvas-muted: var(--ds-color-muted, #59606b);', Beaver_Canvas_Styles::bridge_css() );
 	}
 
 	/**
@@ -260,9 +260,9 @@ class Test_Styles_Bridge extends Beaver_Light_Test_Case {
 		$post = self::factory()->post->create_and_get();
 		self::set_default_design_system( $post );
 		update_option(
-			'beaver_light_color_roles',
+			'beaver_canvas_color_roles',
 			array(
-				'key'   => Beaver_Light_Color_Inference::cache_key( $post ),
+				'key'   => Beaver_Canvas_Color_Inference::cache_key( $post ),
 				'roles' => array(
 					'surface' => 'color-x, red); } body { color: red',
 					'text'    => array( 'color-x' ),
@@ -272,10 +272,10 @@ class Test_Styles_Bridge extends Beaver_Light_Test_Case {
 			)
 		);
 
-		$css = Beaver_Light_Styles::bridge_css();
+		$css = Beaver_Canvas_Styles::bridge_css();
 
-		$this->assertStringContainsString( '--blt-surface: var(--ds-color-surface, var(--ds-color-ground, #ffffff));', $css );
-		$this->assertStringContainsString( '--blt-text: var(--ds-color-text, #1f2328);', $css );
-		$this->assertStringContainsString( '--blt-muted: var(--ds-color-text-muted, var(--ds-color-muted, #59606b));', $css );
+		$this->assertStringContainsString( '--fl-canvas-surface: var(--ds-color-surface, var(--ds-color-ground, #ffffff));', $css );
+		$this->assertStringContainsString( '--fl-canvas-text: var(--ds-color-text, #1f2328);', $css );
+		$this->assertStringContainsString( '--fl-canvas-muted: var(--ds-color-text-muted, var(--ds-color-muted, #59606b));', $css );
 	}
 }

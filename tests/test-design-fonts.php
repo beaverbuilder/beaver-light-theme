@@ -1,8 +1,8 @@
 <?php
 /**
- * Design system font families and the Style Book feed: Beaver_Light_Design_Fonts.
+ * Design system font families and the Style Book feed: Beaver_Canvas_Design_Fonts.
  *
- * @package Beaver_Light
+ * @package Beaver_Canvas
  */
 
 use FL\DesignSystem\DesignSystem\DesignSystemPostType;
@@ -10,7 +10,7 @@ use FL\DesignSystem\DesignSystem\DesignSystemPostType;
 /**
  * The site default's font tokens resolve in PHP, sit under the bridge's tokens, and reach theme.json only off the front end.
  */
-class Test_Design_Fonts extends Beaver_Light_Test_Case {
+class Test_Design_Fonts extends Beaver_Canvas_Test_Case {
 
 	/**
 	 * Leave the request as the front end.
@@ -39,7 +39,7 @@ class Test_Design_Fonts extends Beaver_Light_Test_Case {
 	 * @return array
 	 */
 	private function fed_styles(): array {
-		$data = Beaver_Light_Design_Fonts::theme_json_fonts( new WP_Theme_JSON_Data( array( 'version' => 3 ), 'theme' ) );
+		$data = Beaver_Canvas_Design_Fonts::theme_json_fonts( new WP_Theme_JSON_Data( array( 'version' => 3 ), 'theme' ) );
 
 		return $data->get_data()['styles'] ?? array();
 	}
@@ -48,7 +48,7 @@ class Test_Design_Fonts extends Beaver_Light_Test_Case {
 	 * With no site default, nothing resolves.
 	 */
 	public function test_no_site_default_resolves_nothing() {
-		$this->assertSame( array(), Beaver_Light_Design_Fonts::values() );
+		$this->assertSame( array(), Beaver_Canvas_Design_Fonts::values() );
 	}
 
 	/**
@@ -68,7 +68,7 @@ class Test_Design_Fonts extends Beaver_Light_Test_Case {
 				'font-body'    => '"Inter Tight", system-ui, sans-serif',
 				'font-heading' => "'Playfair Display', serif",
 			),
-			Beaver_Light_Design_Fonts::values()
+			Beaver_Canvas_Design_Fonts::values()
 		);
 	}
 
@@ -104,14 +104,14 @@ class Test_Design_Fonts extends Beaver_Light_Test_Case {
 			)
 		);
 
-		$this->assertSame( array(), Beaver_Light_Design_Fonts::values() );
+		$this->assertSame( array(), Beaver_Canvas_Design_Fonts::values() );
 	}
 
 	/**
 	 * A long near-match fails cleanly rather than exhausting the backtrack limit, which would also read as no match.
 	 */
 	public function test_family_check_does_not_backtrack() {
-		$this->assertSame( 0, preg_match( Beaver_Light_Design_Fonts::FAMILY, str_repeat( 'a  ,', 120 ) . '!' ) );
+		$this->assertSame( 0, preg_match( Beaver_Canvas_Design_Fonts::FAMILY, str_repeat( 'a  ,', 120 ) . '!' ) );
 		$this->assertSame( PREG_NO_ERROR, preg_last_error() );
 	}
 
@@ -131,7 +131,7 @@ class Test_Design_Fonts extends Beaver_Light_Test_Case {
 				'font-body'    => 'Inter , sans-serif',
 				'font-heading' => 'Georgia, serif',
 			),
-			Beaver_Light_Design_Fonts::values()
+			Beaver_Canvas_Design_Fonts::values()
 		);
 	}
 
@@ -146,7 +146,7 @@ class Test_Design_Fonts extends Beaver_Light_Test_Case {
 			)
 		);
 
-		$this->assertSame( array( 'font-heading' => 'Georgia, serif' ), Beaver_Light_Design_Fonts::values() );
+		$this->assertSame( array( 'font-heading' => 'Georgia, serif' ), Beaver_Canvas_Design_Fonts::values() );
 	}
 
 	/**
@@ -156,10 +156,10 @@ class Test_Design_Fonts extends Beaver_Light_Test_Case {
 		FLBuilderGlobalStyles::$settings = (object) array( 'text_typography' => array( 'font_family' => 'Open Sans' ) );
 		$this->with_tokens( array( '--ds-font-body' => 'Inter, sans-serif' ) );
 
-		$css = Beaver_Light_Styles::editor_settings( array() )['styles'][0]['css'];
+		$css = Beaver_Canvas_Styles::editor_settings( array() )['styles'][0]['css'];
 
-		$this->assertStringContainsString( '--blt-font-body: var(--ds-font-body, Inter, sans-serif);', $css );
-		$this->assertStringContainsString( '--blt-font-heading: var(--ds-font-heading, var(--ds-font-display, inherit));', $css );
+		$this->assertStringContainsString( '--fl-canvas-font-body: var(--ds-font-body, Inter, sans-serif);', $css );
+		$this->assertStringContainsString( '--fl-canvas-font-heading: var(--ds-font-heading, var(--ds-font-display, inherit));', $css );
 	}
 
 	/**
@@ -169,7 +169,7 @@ class Test_Design_Fonts extends Beaver_Light_Test_Case {
 		FLBuilderGlobalStyles::$settings = (object) array( 'text_typography' => array( 'font_family' => 'Open Sans' ) );
 		$this->with_tokens( array( '--ds-font-body' => 'Inter, sans-serif' ) );
 
-		$this->assertStringContainsString( '--blt-font-body: var(--ds-font-body, "Open Sans", sans-serif);', Beaver_Light_Styles::bridge_css() );
+		$this->assertStringContainsString( '--fl-canvas-font-body: var(--ds-font-body, "Open Sans", sans-serif);', Beaver_Canvas_Styles::bridge_css() );
 	}
 
 	/**
@@ -208,7 +208,7 @@ class Test_Design_Fonts extends Beaver_Light_Test_Case {
 
 		$styles = $this->fed_styles();
 
-		$this->assertSame( Beaver_Light_Styles::roles()['font-body'][1], $styles['typography']['fontFamily'] );
+		$this->assertSame( Beaver_Canvas_Styles::roles()['font-body'][1], $styles['typography']['fontFamily'] );
 		$this->assertStringStartsWith( 'Lora, ', $styles['elements']['heading']['typography']['fontFamily'] );
 	}
 }

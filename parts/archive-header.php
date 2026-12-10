@@ -2,21 +2,21 @@
 /**
  * Heading and description for blog, archive and search views.
  *
- * @package Beaver_Light
+ * @package Beaver_Canvas
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$beaver_light_title       = beaver_light_archive_title();
-$beaver_light_description = get_the_archive_description();
+$beaver_canvas_title       = beaver_canvas_archive_title();
+$beaver_canvas_description = get_the_archive_description();
 
-if ( '' === $beaver_light_title ) {
+if ( '' === $beaver_canvas_title ) {
 	return;
 }
 ?>
-<header class="blt-archive-header">
-	<h1 class="blt-archive-title"><?php echo wp_kses_post( $beaver_light_title ); ?></h1>
-	<?php if ( $beaver_light_description ) : ?>
-		<div class="blt-archive-description"><?php echo wp_kses_post( $beaver_light_description ); ?></div>
+<header class="fl-canvas-archive-header">
+	<h1 class="fl-canvas-archive-title"><?php echo wp_kses_post( $beaver_canvas_title ); ?></h1>
+	<?php if ( $beaver_canvas_description ) : ?>
+		<div class="fl-canvas-archive-description"><?php echo wp_kses_post( $beaver_canvas_description ); ?></div>
 	<?php endif; ?>
 </header>

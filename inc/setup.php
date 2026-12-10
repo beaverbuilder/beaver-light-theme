@@ -2,7 +2,7 @@
 /**
  * Theme setup: supports, menus, content width.
  *
- * @package Beaver_Light
+ * @package Beaver_Canvas
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -17,8 +17,8 @@ defined( 'ABSPATH' ) || exit;
  * @since 0.1.0
  * @return void
  */
-function beaver_light_setup(): void {
-	load_theme_textdomain( 'beaver-light', BEAVER_LIGHT_DIR . '/languages' );
+function beaver_canvas_setup(): void {
+	load_theme_textdomain( 'beaver-builder-canvas', BEAVER_CANVAS_DIR . '/languages' );
 
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'automatic-feed-links' );
@@ -44,12 +44,12 @@ function beaver_light_setup(): void {
 
 	register_nav_menus(
 		array(
-			'header' => __( 'Header Menu (two levels)', 'beaver-light' ),
-			'footer' => __( 'Footer Menu', 'beaver-light' ),
+			'header' => __( 'Header Menu (two levels)', 'beaver-builder-canvas' ),
+			'footer' => __( 'Footer Menu', 'beaver-builder-canvas' ),
 		)
 	);
 }
-add_action( 'after_setup_theme', 'beaver_light_setup' );
+add_action( 'after_setup_theme', 'beaver_canvas_setup' );
 
 /**
  * Legacy content width for embeds; theme.json carries the real layout sizes.
@@ -57,10 +57,10 @@ add_action( 'after_setup_theme', 'beaver_light_setup' );
  * @since 0.1.0
  * @return void
  */
-function beaver_light_content_width(): void {
+function beaver_canvas_content_width(): void {
 	$GLOBALS['content_width'] = 720;
 }
-add_action( 'after_setup_theme', 'beaver_light_content_width', 0 );
+add_action( 'after_setup_theme', 'beaver_canvas_content_width', 0 );
 
 /**
  * Enqueue the comment-reply script where threaded comments can appear.
@@ -68,9 +68,9 @@ add_action( 'after_setup_theme', 'beaver_light_content_width', 0 );
  * @since 0.1.0
  * @return void
  */
-function beaver_light_enqueue_comment_reply(): void {
+function beaver_canvas_enqueue_comment_reply(): void {
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
 	}
 }
-add_action( 'wp_enqueue_scripts', 'beaver_light_enqueue_comment_reply' );
+add_action( 'wp_enqueue_scripts', 'beaver_canvas_enqueue_comment_reply' );

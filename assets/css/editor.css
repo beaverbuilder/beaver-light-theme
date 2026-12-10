@@ -1,9 +1,9 @@
 /**
- * Beaver Light: block editor styles.
+ * Beaver Builder Canvas: block editor styles.
  *
- * Mirrors the .blt-prose rules in theme.css so a post looks the same while
- * it is written. The --blt-* properties are printed into the editor too
- * (Beaver_Light_Styles::editor_settings), so Global Styles and design system
+ * Mirrors the .fl-canvas-prose rules in theme.css so a post looks the same while
+ * it is written. The --fl-canvas-* properties are printed into the editor too
+ * (Beaver_Canvas_Styles::editor_settings), so Global Styles and design system
  * values reach the editor without a second set of colors here.
  *
  * Unlayered on purpose: no builder or Additional CSS competes in the editor,
@@ -11,10 +11,10 @@
  */
 
 body {
-	background: var(--blt-surface);
-	color: var(--blt-text);
-	font-family: var(--blt-font-body);
-	font-size: var(--blt-font-size);
+	background: var(--fl-canvas-surface);
+	color: var(--fl-canvas-text);
+	font-family: var(--fl-canvas-font-body);
+	font-size: var(--fl-canvas-font-size);
 	line-height: 1.65;
 	overflow-wrap: anywhere;
 	-webkit-font-smoothing: antialiased;
@@ -23,9 +23,9 @@ body {
 button { overflow-wrap: normal; }
 
 :is(h1, h2, h3, h4, h5, h6) {
-	color: var(--blt-heading);
-	font-family: var(--blt-font-heading);
-	font-weight: var(--blt-heading-weight);
+	color: var(--fl-canvas-heading);
+	font-family: var(--fl-canvas-font-heading);
+	font-weight: var(--fl-canvas-heading-weight);
 	letter-spacing: -0.01em;
 	line-height: 1.2;
 	text-wrap: balance;
@@ -38,15 +38,15 @@ h4 { font-size: 1.125rem; }
 :is(h5, h6) { font-size: 1em; }
 
 a {
-	color: var(--blt-link);
+	color: var(--fl-canvas-link);
 	text-decoration-thickness: 1px;
 	text-underline-offset: 0.18em;
 }
 
-a:hover { color: var(--blt-link-hover); }
+a:hover { color: var(--fl-canvas-link-hover); }
 
 blockquote {
-	border-left: 3px solid var(--blt-primary);
+	border-left: 3px solid var(--fl-canvas-primary);
 	margin-inline: 0;
 	padding-left: 1.25em;
 }
@@ -54,8 +54,8 @@ blockquote {
 .wp-block-pullquote blockquote { border-left: 0; padding-left: 0; }
 
 :is(code, pre) {
-	background: color-mix(in srgb, var(--blt-line) 45%, transparent);
-	border-radius: var(--blt-radius);
+	background: color-mix(in srgb, var(--fl-canvas-line) 45%, transparent);
+	border-radius: var(--fl-canvas-radius);
 	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 	font-size: 0.9em;
 }
@@ -63,10 +63,10 @@ blockquote {
 code { padding: 0.1em 0.35em; }
 pre { overflow-x: auto; padding: 1em 1.25em; }
 pre code { background: none; padding: 0; }
-hr { border: 0; border-top: 1px solid var(--blt-line); clear: both; }
+hr { border: 0; border-top: 1px solid var(--fl-canvas-line); clear: both; }
 table { border-collapse: collapse; width: 100%; }
-:is(th, td) { border-bottom: 1px solid var(--blt-line); overflow-wrap: break-word; padding: 0.6em 0.8em; text-align: start; }
-img { border-radius: var(--blt-radius); }
+:is(th, td) { border-bottom: 1px solid var(--fl-canvas-line); overflow-wrap: break-word; padding: 0.6em 0.8em; text-align: start; }
+img { border-radius: var(--fl-canvas-radius); }
 
 /* Classic block floats and captions (TinyMCE writes the caption as .wp-caption-dd); :where() keeps core's own block alignment rules ahead, as the layers do on the front end. */
 :where(.wp-caption) { max-width: 100%; }
@@ -74,4 +74,4 @@ img { border-radius: var(--blt-radius); }
 :where(.alignright) { float: right; margin: 0.3em 0 1em 1.5em; }
 :where(img, .wp-caption):where(.alignleft, .alignright) { max-width: 50%; }
 :where(.wp-caption) img { display: block; }
-:where(.wp-caption-text, .wp-caption-dd, .gallery-caption) { color: var(--blt-muted); font-size: 0.875rem; margin: 0.5em 0 0; }
+:where(.wp-caption-text, .wp-caption-dd, .gallery-caption) { color: var(--fl-canvas-muted); font-size: 0.875rem; margin: 0.5em 0 0; }
