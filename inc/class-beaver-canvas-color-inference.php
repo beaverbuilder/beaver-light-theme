@@ -1,13 +1,13 @@
 <?php
 /**
- * Hybrid color role matching for the site default design system.
+ * Hybrid color role matching for the design system the request renders under.
  *
  * Known token names are tried first, in CSS, by Beaver_Canvas_Styles::roles(). For each
  * color role none of them matches, this picks a token from the values and
  * returns its name, so the bridge stays a pure var() chain and scoped
  * overrides still apply. It also reports the known muted names too faint to
  * read, for the bridge to leave out. The result is cached per design system
- * revision.
+ * revision, one entry per design system.
  *
  * @package Beaver_Canvas
  */
@@ -25,7 +25,7 @@ final class Beaver_Canvas_Color_Inference {
 	const VERSION = 2;
 
 	/**
-	 * Option holding the cache key, the inferred roles and the rejected muted names.
+	 * Option holding, per design system post ID, the cache key, the inferred roles and the rejected muted names.
 	 */
 	const OPTION = 'beaver_canvas_color_roles';
 
@@ -40,24 +40,24 @@ final class Beaver_Canvas_Color_Inference {
 	 * Token names inferred for the color roles known names leave unmatched.
 	 *
 	 * @since 0.1.0
-	 * @return array Role => token name without the --ds- prefix; empty with no site default.
+	 * @return array Role => token name without the --ds- prefix; empty with no design system.
 	 */
 	public static function roles(): array {
 		return self::result()['roles'];
 	}
 
 	/**
-	 * Known muted names present in the site default but too faint to read, which the bridge leaves out.
+	 * Known muted names present in the request's design system but too faint to read, which the bridge leaves out.
 	 *
 	 * @since 0.1.0
-	 * @return string[] Token names without the --ds- prefix; empty with no site default.
+	 * @return string[] Token names without the --ds- prefix; empty with no design system.
 	 */
 	public static function rejected(): array {
 		return self::result()['rejected'];
 	}
 
 	/**
-	 * The roles and rejected muted names for the site default, from the request cache, the stored option or a fresh pass.
+	 * The roles and rejected muted names for the request's design system, from the request cache, the stored option or a fresh pass.
 	 *
 	 * @since 0.1.0
 	 * @return array{roles: array, rejected: string[]}
@@ -67,7 +67,7 @@ final class Beaver_Canvas_Color_Inference {
 			return self::$result;
 		}
 
-		$post = Beaver_Canvas_Design_System::default_post();
+		$post = Beaver_Canvas_Design_System::request_post();
 
 		if ( null === $post ) {
 			self::$result = Beaver_Canvas_Color_Rules::NONE;
@@ -77,13 +77,18 @@ final class Beaver_Canvas_Color_Inference {
 		$key    = self::cache_key( $post );
 		$stored = get_option( self::OPTION );
 
-		if ( is_array( $stored ) && ( $stored['key'] ?? '' ) === $key && is_array( $stored['roles'] ?? null ) && is_array( $stored['rejected'] ?? null ) ) {
-			self::$result = array_intersect_key( $stored, Beaver_Canvas_Color_Rules::NONE );
+		// Only post ID entries are kept, so a value in an older shape is dropped on the next write.
+		$entries = is_array( $stored ) ? array_filter( $stored, 'is_int', ARRAY_FILTER_USE_KEY ) : array();
+		$entry   = $entries[ $post->ID ] ?? null;
+
+		if ( is_array( $entry ) && ( $entry['key'] ?? '' ) === $key && is_array( $entry['roles'] ?? null ) && is_array( $entry['rejected'] ?? null ) ) {
+			self::$result = array_intersect_key( $entry, Beaver_Canvas_Color_Rules::NONE );
 			return self::$result;
 		}
 
-		self::$result = self::evaluate( Beaver_Canvas_Design_Tokens::tokens( $post ) );
-		update_option( self::OPTION, array( 'key' => $key ) + self::$result );
+		self::$result         = self::evaluate( Beaver_Canvas_Design_Tokens::tokens( $post ) );
+		$entries[ $post->ID ] = array( 'key' => $key ) + self::$result;
+		update_option( self::OPTION, $entries );
 
 		return self::$result;
 	}

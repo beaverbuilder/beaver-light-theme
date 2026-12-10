@@ -119,7 +119,7 @@ class Test_Color_Inference extends Beaver_Canvas_Test_Case {
 					'link-hover'    => 'color-blue-800',
 				),
 			),
-			// The known limitation: a dark-ground system is inferred as a light page.
+			// The known limitation: a dark-ground system with no named primary is inferred as a light page.
 			'dark ground'    => array(
 				'agent-dark',
 				array(
@@ -195,6 +195,53 @@ class Test_Color_Inference extends Beaver_Canvas_Test_Case {
 
 		// The darkest color fails on the seeded dark surface, so nothing is inferred.
 		$this->assertSame( array(), Beaver_Canvas_Color_Inference::infer( $tokens ) );
+	}
+
+	/**
+	 * A named primary that only works as a fill on the darkest color makes the ground dark.
+	 */
+	public function test_named_primary_on_dark_ground() {
+		$roles = Beaver_Canvas_Color_Inference::infer( self::fixture( 'agent-dark' ) + array( '--ds-color-primary' => '#C6F432' ) );
+
+		$this->assertSame( 'color-night', $roles['surface'] );
+		$this->assertSame( 'color-starlight', $roles['text'] );
+		$this->assertSame( 'color-haze', $roles['muted'] );
+		$this->assertSame( 'color-night', $roles['on-primary'] );
+	}
+
+	/**
+	 * A named primary that works on the lightest color, or a named ground, keeps the light ground.
+	 *
+	 * @return array
+	 */
+	public function data_light_ground_kept() {
+		return array(
+			'primary works on light' => array( array( '--ds-color-primary' => '#1d4ed8' ), 'color-paper' ),
+			'named text'             => array(
+				array(
+					'--ds-color-primary' => '#C6F432',
+					'--ds-color-text'    => '#111111',
+				),
+				'color-paper',
+			),
+		);
+	}
+
+	/**
+	 * The ground stays light unless a named primary is the only signal and fails there.
+	 *
+	 * @dataProvider data_light_ground_kept
+	 *
+	 * @param array  $extra   Tokens added to a paper and ink pair.
+	 * @param string $surface Expected surface.
+	 */
+	public function test_light_ground_kept( array $extra, string $surface ) {
+		$tokens = array(
+			'--ds-color-paper' => '#ffffff',
+			'--ds-color-ink'   => '#111111',
+		) + $extra;
+
+		$this->assertSame( $surface, Beaver_Canvas_Color_Inference::infer( $tokens )['surface'] );
 	}
 
 	/**

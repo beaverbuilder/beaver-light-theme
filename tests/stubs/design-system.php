@@ -3,7 +3,7 @@
  * Stand-in for the design system plugin's public token read.
  *
  * Answers from public static state a test sets, so the suite runs without the
- * plugin. Only the two methods the theme calls exist.
+ * plugin. Only the methods the theme calls exist.
  *
  * @package Beaver_Canvas
  */
@@ -30,6 +30,13 @@ class DesignSystemPostType {
 	public static $tokens = array();
 
 	/**
+	 * Tokens by design system post ID, for a test with more than one design system; others get $tokens.
+	 *
+	 * @var array
+	 */
+	public static $post_tokens = array();
+
+	/**
 	 * The site default design system post: the option resolved to a post, null when the option is unset or its post is gone.
 	 *
 	 * @return \WP_Post|null
@@ -47,7 +54,29 @@ class DesignSystemPostType {
 	 * @return array
 	 */
 	public static function get_structured_data( \WP_Post $post ): array {
-		return array( 'tokens' => self::$tokens );
+		return array( 'tokens' => self::$post_tokens[ $post->ID ] ?? self::$tokens );
+	}
+}
+
+/**
+ * Request cache stand-in.
+ */
+class DesignSystemRequestCache {
+
+	/**
+	 * What for_current_request() returns.
+	 *
+	 * @var \WP_Post|null
+	 */
+	public static $current = null;
+
+	/**
+	 * The design system the current request renders under.
+	 *
+	 * @return \WP_Post|null
+	 */
+	public static function for_current_request(): ?\WP_Post {
+		return self::$current;
 	}
 }
 

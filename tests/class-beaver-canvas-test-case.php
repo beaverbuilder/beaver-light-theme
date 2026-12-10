@@ -47,6 +47,8 @@ abstract class Beaver_Canvas_Test_Case extends WP_UnitTestCase {
 
 		\FL\DesignSystem\DesignSystem\DesignSystemPostType::$posts  = array();
 		\FL\DesignSystem\DesignSystem\DesignSystemPostType::$tokens  = array();
+		\FL\DesignSystem\DesignSystem\DesignSystemPostType::$post_tokens = array();
+		\FL\DesignSystem\DesignSystem\DesignSystemRequestCache::$current = null;
 
 		// The request caches live for one request, and each test is a new request.
 		self::clear_request_cache( 'Beaver_Canvas_Global_Styles', 'values' );

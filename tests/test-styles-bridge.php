@@ -244,9 +244,11 @@ class Test_Styles_Bridge extends Beaver_Canvas_Test_Case {
 		update_option(
 			'beaver_canvas_color_roles',
 			array(
-				'key'      => Beaver_Canvas_Color_Inference::cache_key( $post ),
-				'roles'    => array(),
-				'rejected' => array( 'color-text-muted' ),
+				$post->ID => array(
+					'key'      => Beaver_Canvas_Color_Inference::cache_key( $post ),
+					'roles'    => array(),
+					'rejected' => array( 'color-text-muted' ),
+				),
 			)
 		);
 
@@ -262,13 +264,15 @@ class Test_Styles_Bridge extends Beaver_Canvas_Test_Case {
 		update_option(
 			'beaver_canvas_color_roles',
 			array(
-				'key'   => Beaver_Canvas_Color_Inference::cache_key( $post ),
-				'roles' => array(
-					'surface' => 'color-x, red); } body { color: red',
-					'text'    => array( 'color-x' ),
-					'muted'   => "color-x\n",
+				$post->ID => array(
+					'key'      => Beaver_Canvas_Color_Inference::cache_key( $post ),
+					'roles'    => array(
+						'surface' => 'color-x, red); } body { color: red',
+						'text'    => array( 'color-x' ),
+						'muted'   => "color-x\n",
+					),
+					'rejected' => array( array( 'color-muted' ), 'color-border' ),
 				),
-				'rejected' => array( array( 'color-muted' ), 'color-border' ),
 			)
 		);
 
