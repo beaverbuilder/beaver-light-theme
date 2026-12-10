@@ -34,12 +34,21 @@ class Test_Design_Fonts extends Beaver_Canvas_Test_Case {
 	}
 
 	/**
-	 * Theme JSON styles after the feed, from an empty theme.json.
+	 * Theme JSON styles after the feed, from a theme.json with these styles.
 	 *
+	 * @param array $styles Incoming theme.json styles.
 	 * @return array
 	 */
-	private function fed_styles(): array {
-		$data = Beaver_Canvas_Design_Fonts::theme_json_fonts( new WP_Theme_JSON_Data( array( 'version' => 3 ), 'theme' ) );
+	private function fed_styles( array $styles = array() ): array {
+		$data = Beaver_Canvas_Design_Fonts::theme_json_fonts(
+			new WP_Theme_JSON_Data(
+				array(
+					'version' => 3,
+					'styles'  => $styles,
+				),
+				'theme'
+			)
+		);
 
 		return $data->get_data()['styles'] ?? array();
 	}
@@ -150,16 +159,29 @@ class Test_Design_Fonts extends Beaver_Canvas_Test_Case {
 	}
 
 	/**
-	 * In the editor bridge, the design system family sits under its token, ahead of Global Styles.
+	 * In an editor without a post, such as the Style Book, the design system family sits under its token, ahead of Global Styles.
 	 */
 	public function test_editor_bridge_falls_back_to_design_system_family() {
 		FLBuilderGlobalStyles::$settings = (object) array( 'text_typography' => array( 'font_family' => 'Open Sans' ) );
 		$this->with_tokens( array( '--ds-font-body' => 'Inter, sans-serif' ) );
 
-		$css = Beaver_Canvas_Styles::editor_settings( array() )['styles'][0]['css'];
+		$css = Beaver_Canvas_Styles::editor_settings( array(), new WP_Block_Editor_Context( array( 'name' => 'core/edit-site' ) ) )['styles'][0]['css'];
 
 		$this->assertStringContainsString( '--fl-canvas-font-body: var(--ds-font-body, Inter, sans-serif);', $css );
 		$this->assertStringContainsString( '--fl-canvas-font-heading: var(--ds-font-heading, var(--ds-font-display, inherit));', $css );
+	}
+
+	/**
+	 * A post editor keeps Global Styles under the token, as the front end does, since a post without the design system's tokens has opted out or lacks that token; run through the filter, so the context must reach the callback.
+	 */
+	public function test_post_editor_bridge_keeps_global_styles() {
+		FLBuilderGlobalStyles::$settings = (object) array( 'text_typography' => array( 'font_family' => 'Open Sans' ) );
+		$this->with_tokens( array( '--ds-font-body' => 'Inter, sans-serif' ) );
+
+		$context = new WP_Block_Editor_Context( array( 'post' => self::factory()->post->create_and_get() ) );
+		$css     = implode( '', array_column( apply_filters( 'block_editor_settings_all', array(), $context )['styles'], 'css' ) );
+
+		$this->assertStringContainsString( '--fl-canvas-font-body: var(--ds-font-body, "Open Sans", sans-serif);', $css );
 	}
 
 	/**
@@ -210,5 +232,26 @@ class Test_Design_Fonts extends Beaver_Canvas_Test_Case {
 
 		$this->assertSame( Beaver_Canvas_Styles::roles()['font-body'][1], $styles['typography']['fontFamily'] );
 		$this->assertStringStartsWith( 'Lora, ', $styles['elements']['heading']['typography']['fontFamily'] );
+	}
+
+	/**
+	 * A font the incoming theme.json already sets, as a child theme's may, is kept, and only the unset role is fed.
+	 */
+	public function test_admin_keeps_fonts_theme_json_sets() {
+		set_current_screen( 'site-editor' );
+		$this->with_tokens(
+			array(
+				'--ds-font-body'    => 'Inter, sans-serif',
+				'--ds-font-heading' => '"Playfair Display", serif',
+			)
+		);
+
+		$body    = $this->fed_styles( array( 'typography' => array( 'fontFamily' => 'Lora, serif' ) ) );
+		$heading = $this->fed_styles( array( 'elements' => array( 'heading' => array( 'typography' => array( 'fontFamily' => 'Lora, serif' ) ) ) ) );
+
+		$this->assertSame( 'Lora, serif', $body['typography']['fontFamily'] );
+		$this->assertSame( '"Playfair Display", serif', $body['elements']['heading']['typography']['fontFamily'] );
+		$this->assertSame( 'Inter, sans-serif', $heading['typography']['fontFamily'] );
+		$this->assertSame( 'Lora, serif', $heading['elements']['heading']['typography']['fontFamily'] );
 	}
 }

@@ -102,6 +102,8 @@ final class Beaver_Canvas_Design_Fonts {
 	 *
 	 * Front-end requests are left alone: core prints these styles unlayered, so
 	 * there they would beat child theme CSS and reach headings in builder layouts.
+	 * A role the incoming data already sets, as a child theme's theme.json may,
+	 * is kept, so Global Styles shows the font the front end prints.
 	 *
 	 * @since 0.1.0
 	 * @param WP_Theme_JSON_Data $theme_json Theme JSON data.
@@ -114,17 +116,22 @@ final class Beaver_Canvas_Design_Fonts {
 			return $theme_json;
 		}
 
+		$styles    = $theme_json->get_data()['styles'] ?? array();
 		$fallbacks = Beaver_Canvas_Styles::fallbacks( true );
+		$feed      = array();
+
+		if ( ! isset( $styles['typography']['fontFamily'] ) ) {
+			$feed['typography'] = array( 'fontFamily' => $fallbacks['font-body'] );
+		}
+
+		if ( ! isset( $styles['elements']['heading']['typography']['fontFamily'] ) ) {
+			$feed['elements'] = array( 'heading' => array( 'typography' => array( 'fontFamily' => $fallbacks['font-heading'] ) ) );
+		}
 
 		return $theme_json->update_with(
 			array(
 				'version' => 3,
-				'styles'  => array(
-					'typography' => array( 'fontFamily' => $fallbacks['font-body'] ),
-					'elements'   => array(
-						'heading' => array( 'typography' => array( 'fontFamily' => $fallbacks['font-heading'] ) ),
-					),
-				),
+				'styles'  => $feed,
 			)
 		);
 	}
