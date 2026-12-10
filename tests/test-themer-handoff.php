@@ -98,22 +98,4 @@ class Test_Themer_Handoff extends Beaver_Canvas_Test_Case {
 			get_echo( 'do_action', array( 'beaver_canvas_footer' ) )
 		);
 	}
-
-	/**
-	 * Print a marker when a hook fires.
-	 *
-	 * @param string $hook     Hook name.
-	 * @param string $marker   Text to print.
-	 * @param int    $priority Hook priority.
-	 * @return void
-	 */
-	private function echo_on( string $hook, string $marker, int $priority = 10 ): void {
-		add_action(
-			$hook,
-			static function () use ( $marker ) {
-				echo $marker;
-			},
-			$priority
-		);
-	}
 }

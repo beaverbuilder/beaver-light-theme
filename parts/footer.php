@@ -2,7 +2,8 @@
 /**
  * Native footer: the copyright line and the footer menu. No widgets.
  *
- * The footer open/close positions sit outside the inner container so a Part placed there keeps the full width.
+ * The footer open/close positions sit outside the inner container so a Part placed there keeps the full width;
+ * they fire only here on the native footer, so an override of this part must keep both calls.
  *
  * @package Beaver_Canvas
  */
